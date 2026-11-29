@@ -4,7 +4,7 @@
 
 **216 Quant Books · Episode 4** · Variants of **[Strategy 1 · Risk parity across eight asset classes](../001-risk-parity)** · Book 1 · Daniel P. Palomar, *Portfolio Optimization* (2025)
 
-**[📚 The series on Substack](https://hmaquant.substack.com/s/216-quant-books)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
+**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-4-risk-parity)** · **[🧵 Thread on X](https://x.com/_HMPhysics_/status/2127181866738540562)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
 
 </div>
 
