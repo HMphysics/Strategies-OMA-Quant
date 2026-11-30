@@ -4,7 +4,7 @@
 
 **216 Quant Books · Episode 5** · Variants of **[Strategy 2 · Pairs trading Australia against Canada](../002-pairs-ewa-ewc)** · Book 1 · Daniel P. Palomar, *Portfolio Optimization* (2025)
 
-**[📚 The series on Substack](https://hmaquant.substack.com/s/216-quant-books)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
+**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-5-the-pairs)** · **[🧵 Thread on X](https://x.com/_HMPhysics_/status/2127365511361233150)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
 
 </div>
 
