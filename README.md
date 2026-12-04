@@ -64,12 +64,13 @@ Passed or not, each one gets a full file: the idea, how it plays, the record, wh
 | 5 | The pairs rulebook on three new pairs · variants of [2](strategies/002-pairs-ewa-ewc) | Palomar, *Portfolio Optimization* (2025) | Not accepted | [open](strategies/005-pairs-variants) |
 | 6 | Minimum variance across the sectors | Palomar, *Portfolio Optimization* (2025) | 🟡 Middle ground | [open](strategies/006-sector-min-variance) |
 | 7 | Pairs trading inside the Nasdaq-100 | Palomar, *Portfolio Optimization* (2025) | Not accepted | [open](strategies/007-ndx-pairs) |
+| 8 | The enhanced Nasdaq-100 index, 20 stocks | Palomar, *Portfolio Optimization* (2025) | Not accepted | [open](strategies/008-enhanced-index) |
 
 ### 📖 Series progress
 
 | Book | Author | Strategies audited | Passed | Episodes |
 |:-:|---|:-:|:-:|:-:|
-| 1 · *Portfolio Optimization: Theory and Application* | Daniel P. Palomar | 7 so far | – | [0](https://hmaquant.substack.com/p/216-quant-books-episode-0-reading) · [1](https://hmaquant.substack.com/p/216-quant-books-episode-1-risk-parity) · [2](https://hmaquant.substack.com/p/216-quant-books-episode-2-pairs-trading) · [3](https://hmaquant.substack.com/p/216-quant-books-episode-3-momentum) · [4](https://hmaquant.substack.com/p/216-quant-books-episode-4-risk-parity) · [5](https://hmaquant.substack.com/p/216-quant-books-episode-5-the-pairs) · [6](https://hmaquant.substack.com/p/216-quant-books-episode-6-minimum) · [7](https://hmaquant.substack.com/p/216-quant-books-episode-7-pairs-trading) |
+| 1 · *Portfolio Optimization: Theory and Application* | Daniel P. Palomar | 8 so far | – | [0](https://hmaquant.substack.com/p/216-quant-books-episode-0-reading) · [1](https://hmaquant.substack.com/p/216-quant-books-episode-1-risk-parity) · [2](https://hmaquant.substack.com/p/216-quant-books-episode-2-pairs-trading) · [3](https://hmaquant.substack.com/p/216-quant-books-episode-3-momentum) · [4](https://hmaquant.substack.com/p/216-quant-books-episode-4-risk-parity) · [5](https://hmaquant.substack.com/p/216-quant-books-episode-5-the-pairs) · [6](https://hmaquant.substack.com/p/216-quant-books-episode-6-minimum) · [7](https://hmaquant.substack.com/p/216-quant-books-episode-7-pairs-trading) |
 
 <sub>Reading order: first the books that propose strategies directly, then the techniques, and the foundations last.</sub>
 
@@ -152,12 +153,13 @@ Pasen o no, cada una tiene su ficha completa: la idea, cómo juega, los resultad
 | 5 | Las reglas de pares en tres pares nuevos · variantes de la [2](strategies/002-pairs-ewa-ewc) | Palomar, *Portfolio Optimization* (2025) | No aceptada | [abrir](strategies/005-pairs-variants) |
 | 6 | Mínima varianza por sectores | Palomar, *Portfolio Optimization* (2025) | 🟡 Media | [abrir](strategies/006-sector-min-variance) |
 | 7 | Pairs trading en el Nasdaq-100 | Palomar, *Portfolio Optimization* (2025) | No aceptada | [abrir](strategies/007-ndx-pairs) |
+| 8 | Índice mejorado del Nasdaq-100 con 20 acciones | Palomar, *Portfolio Optimization* (2025) | No aceptada | [abrir](strategies/008-enhanced-index) |
 
 ### 📖 Progreso de la serie
 
 | Libro | Autor | Estrategias auditadas | Pasan | Episodios |
 |:-:|---|:-:|:-:|:-:|
-| 1 · *Portfolio Optimization: Theory and Application* | Daniel P. Palomar | 7 por ahora | – | [0](https://hmaquant.substack.com/p/216-quant-books-episode-0-reading) · [1](https://hmaquant.substack.com/p/216-quant-books-episode-1-risk-parity) · [2](https://hmaquant.substack.com/p/216-quant-books-episode-2-pairs-trading) · [3](https://hmaquant.substack.com/p/216-quant-books-episode-3-momentum) · [4](https://hmaquant.substack.com/p/216-quant-books-episode-4-risk-parity) · [5](https://hmaquant.substack.com/p/216-quant-books-episode-5-the-pairs) · [6](https://hmaquant.substack.com/p/216-quant-books-episode-6-minimum) · [7](https://hmaquant.substack.com/p/216-quant-books-episode-7-pairs-trading) |
+| 1 · *Portfolio Optimization: Theory and Application* | Daniel P. Palomar | 8 por ahora | – | [0](https://hmaquant.substack.com/p/216-quant-books-episode-0-reading) · [1](https://hmaquant.substack.com/p/216-quant-books-episode-1-risk-parity) · [2](https://hmaquant.substack.com/p/216-quant-books-episode-2-pairs-trading) · [3](https://hmaquant.substack.com/p/216-quant-books-episode-3-momentum) · [4](https://hmaquant.substack.com/p/216-quant-books-episode-4-risk-parity) · [5](https://hmaquant.substack.com/p/216-quant-books-episode-5-the-pairs) · [6](https://hmaquant.substack.com/p/216-quant-books-episode-6-minimum) · [7](https://hmaquant.substack.com/p/216-quant-books-episode-7-pairs-trading) |
 
 <sub>Orden de lectura: primero los libros que proponen estrategias directas, luego las técnicas y al final los fundamentos.</sub>
 
