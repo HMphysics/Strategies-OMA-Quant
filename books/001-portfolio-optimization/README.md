@@ -4,7 +4,7 @@
 
 **216 Quant Books · Episode 9** · Book 1 of 216 · Daniel P. Palomar, *Portfolio Optimization: Theory and Application* (Cambridge, 2025)
 
-**[📖 Full episode on Substack](https://hmaquant.substack.com/s/216-quant-books)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
+**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-9-closing)** · **[🧵 Thread on X](https://x.com/_HMPhysics_/status/2129988283677417729)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
 
 </div>
 
