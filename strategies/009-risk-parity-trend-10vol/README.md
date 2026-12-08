@@ -4,7 +4,7 @@
 
 **216 Quant Books · Episode 10** · Variant of **[Strategy 4 · Risk parity with a 12-month trend filter](../004-risk-parity-trend)** · Book 1 · Daniel P. Palomar, *Portfolio Optimization* (2025)
 
-**[📖 Full episode on Substack](https://hmaquant.substack.com/s/216-quant-books)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
+**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-10-risk-parity)** · **[🧵 Thread on X](https://x.com/_HMPhysics_/status/2130269504013750389)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
 
 </div>
 
