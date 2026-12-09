@@ -67,12 +67,14 @@ Passed or not, each one gets a full file: the idea, how it plays, the record, wh
 | 8 | The enhanced Nasdaq-100 index, 20 stocks | Palomar, *Portfolio Optimization* (2025) | Not accepted | [open](strategies/008-enhanced-index) |
 | 9 | Risk parity with a trend filter, at 10% volatility · variant of [4](strategies/004-risk-parity-trend) | Palomar, *Portfolio Optimization* (2025) | Not accepted | [open](strategies/009-risk-parity-trend-10vol) |
 | 10 | **The first one to pass** · recipe in [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10) | Built from book 1, Palomar (2025) | ✅ **Accepted** | [open](strategies/010-first-accepted) |
+| 11 | Volatility targeting on the S&P 500 | Söderlind, *Empirical Asset Pricing* (2023) | 🟡 Middle ground | [open](strategies/011-volatility-target-sp500) |
 
 ### 📖 Series progress
 
 | Book | Author | Strategies audited | Passed | Episodes |
 |:-:|---|:-:|:-:|:-:|
 | 1 · *Portfolio Optimization: Theory and Application* | Daniel P. Palomar | 10 · [closed](books/001-portfolio-optimization) | **1** | [0](https://hmaquant.substack.com/p/216-quant-books-episode-0-reading) · [1](https://hmaquant.substack.com/p/216-quant-books-episode-1-risk-parity) · [2](https://hmaquant.substack.com/p/216-quant-books-episode-2-pairs-trading) · [3](https://hmaquant.substack.com/p/216-quant-books-episode-3-momentum) · [4](https://hmaquant.substack.com/p/216-quant-books-episode-4-risk-parity) · [5](https://hmaquant.substack.com/p/216-quant-books-episode-5-the-pairs) · [6](https://hmaquant.substack.com/p/216-quant-books-episode-6-minimum) · [7](https://hmaquant.substack.com/p/216-quant-books-episode-7-pairs-trading) · [8](https://hmaquant.substack.com/p/216-quant-books-episode-8-the-enhanced) · [9](https://hmaquant.substack.com/p/216-quant-books-episode-9-closing) · [10](https://hmaquant.substack.com/p/216-quant-books-episode-10-risk-parity) · [11](https://hmaquant.substack.com/p/216-quant-books-episode-11-the-first) |
+| 2 · *Lecture Notes in Empirical Asset Pricing* | Paul Söderlind | 1 · [in progress](books/002-empirical-asset-pricing) | 0 | [12](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility) |
 
 <sub>Reading order: first the books that propose strategies directly, then the techniques, and the foundations last.</sub>
 
@@ -158,12 +160,14 @@ Pasen o no, cada una tiene su ficha completa: la idea, cómo juega, los resultad
 | 8 | Índice mejorado del Nasdaq-100 con 20 acciones | Palomar, *Portfolio Optimization* (2025) | No aceptada | [abrir](strategies/008-enhanced-index) |
 | 9 | Risk parity con filtro de tendencia al 10 % de volatilidad · variante de la [4](strategies/004-risk-parity-trend) | Palomar, *Portfolio Optimization* (2025) | No aceptada | [abrir](strategies/009-risk-parity-trend-10vol) |
 | 10 | **La primera que pasa** · receta en [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10) | Nace del libro 1, Palomar (2025) | ✅ **Aceptada** | [abrir](strategies/010-first-accepted) |
+| 11 | Volatilidad objetivo en el S&P 500 | Söderlind, *Empirical Asset Pricing* (2023) | 🟡 Media | [abrir](strategies/011-volatility-target-sp500) |
 
 ### 📖 Progreso de la serie
 
 | Libro | Autor | Estrategias auditadas | Pasan | Episodios |
 |:-:|---|:-:|:-:|:-:|
 | 1 · *Portfolio Optimization: Theory and Application* | Daniel P. Palomar | 10 · [cerrado](books/001-portfolio-optimization) | **1** | [0](https://hmaquant.substack.com/p/216-quant-books-episode-0-reading) · [1](https://hmaquant.substack.com/p/216-quant-books-episode-1-risk-parity) · [2](https://hmaquant.substack.com/p/216-quant-books-episode-2-pairs-trading) · [3](https://hmaquant.substack.com/p/216-quant-books-episode-3-momentum) · [4](https://hmaquant.substack.com/p/216-quant-books-episode-4-risk-parity) · [5](https://hmaquant.substack.com/p/216-quant-books-episode-5-the-pairs) · [6](https://hmaquant.substack.com/p/216-quant-books-episode-6-minimum) · [7](https://hmaquant.substack.com/p/216-quant-books-episode-7-pairs-trading) · [8](https://hmaquant.substack.com/p/216-quant-books-episode-8-the-enhanced) · [9](https://hmaquant.substack.com/p/216-quant-books-episode-9-closing) · [10](https://hmaquant.substack.com/p/216-quant-books-episode-10-risk-parity) · [11](https://hmaquant.substack.com/p/216-quant-books-episode-11-the-first) |
+| 2 · *Lecture Notes in Empirical Asset Pricing* | Paul Söderlind | 1 · [en curso](books/002-empirical-asset-pricing) | 0 | [12](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility) |
 
 <sub>Orden de lectura: primero los libros que proponen estrategias directas, luego las técnicas y al final los fundamentos.</sub>
 

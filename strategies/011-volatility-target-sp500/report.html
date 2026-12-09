@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Volatility targeting on the S&amp;P 500 · Strategy File 11</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an audit dossier. One narrow reading column, figures break wider, a stamped verdict up top.
+   Single deliberate dark look (OMA navy + gold), every color set explicitly. */
+:root {
+  --ink: #0b1626;        /* page ground, OMA navy */
+  --panel: #101f34;      /* raised surfaces */
+  --line: #22344f;       /* hairlines */
+  --text: #e9edf2;
+  --muted: #93a3b8;
+  --gold: #c9a227;       /* accent: the strategy */
+  --pass: #2fae86;
+  --fail: #e5534b;
+  --mid: #f2c94c;        /* middle-ground verdict */
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--text); font: 400 1rem/1.65 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 3.5rem; }
+.col { max-width: 68ch; }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.02; font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font: 500 0.78rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.stack { display: grid; gap: 1rem; }
+
+/* hero */
+.hero { display: grid; gap: 1.4rem; }
+.hero-top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; justify-content: space-between; }
+.hero-top > div { min-width: 0; flex: 1 1 520px; display: grid; gap: 1rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.stamp { flex: 0 0 auto; border: 2px solid var(--fail); color: var(--fail); padding: 0.7rem 1rem; transform: rotate(-3deg);
+  font: 600 0.8rem/1.35 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+.stamp.mid { border-color: var(--mid); color: var(--mid); }
+.stamp b { display: block; font: 700 1.6rem/1.1 var(--display); letter-spacing: 0.08em; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.fig { background: var(--panel); padding: 1rem 1.1rem; display: grid; gap: 0.2rem; }
+.fig .k { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.fig .v { font: 600 1.9rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.fig .s { font-size: 0.85rem; color: var(--muted); }
+.gold { color: var(--gold); }
+
+/* figures */
+figure { margin: 0; display: grid; gap: 0.6rem; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+figcaption { font-size: 0.88rem; color: var(--muted); max-width: 72ch; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; }
+.two > * { min-width: 0; }
+
+/* table */
+.tablebox { overflow-x: auto; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.6rem 0.8rem; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--panel); }
+tbody tr:last-child td { border-bottom: 0; }
+tr.us td { color: var(--gold); font-weight: 600; }
+td.grp { border-left: 1px solid var(--line); }
+
+/* pros/cons */
+.ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.ledger section { border-top: 3px solid var(--pass); padding-top: 1rem; display: grid; gap: 0.8rem; min-width: 0; }
+.ledger section.bad { border-top-color: var(--fail); }
+.ledger ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.6rem; }
+
+/* engine list */
+.checks { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.8rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.tag { font: 600 0.7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 0.15rem 0.4rem; text-align: center; }
+.tag.f { color: var(--fail); border: 1px solid var(--fail); }
+.tag.p { color: var(--pass); border: 1px solid var(--pass); }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); background: var(--panel); padding: 1.6rem; display: grid; gap: 1rem; }
+.verdict h2 { color: var(--gold); }
+.verdict-head { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
+.verdict-head > .stack { flex: 1 1 420px; min-width: 0; }
+
+/* cta */
+.cta { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.1rem; border: 1px solid var(--gold); color: var(--text); text-decoration: none; font-weight: 600; }
+.btn.primary { background: var(--gold); color: var(--ink); }
+.code { font: 600 1rem var(--mono); color: var(--gold); letter-spacing: 0.06em; }
+.fine { font-size: 0.8rem; color: var(--muted); max-width: 80ch; }
+@media (prefers-reduced-motion: no-preference) { .stamp { transition: transform .3s; } .stamp:hover { transform: rotate(0deg); } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">216 Quant Books · Episode 12 · Book 2 · Strategy 11 of the series</p>
+    <div class="hero-top">
+      <div>
+        <h1>Volatility targeting on the S&amp;P 500</h1>
+        <p class="lede">From chapter 7 of Paul Söderlind's <em>Lecture Notes in Empirical Asset Pricing</em> (2023). Volatility can be forecast and returns barely rise with it. So hold the risk constant and win?</p>
+      </div>
+    </div>
+    <div class="figures">
+      <div class="fig"><span class="k">Sharpe</span><span class="v gold">0.54</span><span class="s">SPY 0.51 · same risk 0.51</span></div>
+      <div class="fig"><span class="k">CAGR</span><span class="v">9.3%</span><span class="s">SPY 10.7% · same risk 8.9%</span></div>
+      <div class="fig"><span class="k">Max drawdown</span><span class="v gold">−42.7%</span><span class="s">SPY −55.2% · same risk −43.8%</span></div>
+      <div class="fig"><span class="k">Volatility</span><span class="v">14.0%</span><span class="s">target 15% · SPY 18.6%</span></div>
+    </div>
+    <p class="fine">Sample March 1993 to 31 December 2025, one ETF (SPY) plus T-bills, checked daily, long only, up to 1.5× the capital, borrowed part at T-bill + 0.5%, 10 bp per side. Same engine and costs for every line.</p>
+  </header>
+
+  <section class="stack">
+    <p class="eyebrow">How it plays</p>
+    <h2>Less stock when markets shake, more when they sleep</h2>
+    <div class="col stack">
+      <p>At the end of every month a GARCH(1,1) is fitted to all daily S&amp;P 500 returns since 1985. Every day the forecast is updated with that day's move and averaged over the next month. <strong>The strategy holds SPY at 15% divided by that forecast, never above 1.5× the capital, and only trades when the target moves more than 10 points from the current position.</strong> The rest sits in T-bills.</p>
+      <p>On average it holds about 100% of its capital in SPY, but the range is wide: from 20% at the worst of 2008 to the 150% cap in calm years like 2017. It borrows in about half the months.</p>
+    </div>
+    <div class="two">
+      <figure>
+        <img src="img/peso.gif" alt="Animation of the share of capital held in SPY day by day, between 20% and 150%, next to the growth of one dollar against SPY" width="960" height="540" loading="lazy">
+        <figcaption>Day by day: the position shrinks when volatility jumps and grows back when markets calm down.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/02_peso.png" alt="Step chart of the month-end position in SPY as a percentage of capital, with the borrowed part above 100% and the T-bill part below" width="1200" height="675" loading="lazy">
+        <figcaption>Above 100%: borrowed. Below: in T-bills. Average 100%, borrowing in 53% of the months.</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <img src="img/04_volatilidad.png" alt="Realised six-month volatility of SPY and of the volatility target, with a dashed line at the 15% target" width="1200" height="675" loading="lazy">
+      <figcaption>It does what it says: 14% a year against the index's 19%. The spikes are the days the market moved faster than the forecast.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">The record</p>
+    <h2>Steadier ride, slightly less money</h2>
+    <figure>
+      <img src="img/01_curvas.png" alt="Log chart of the growth of one dollar for SPY, SPY at the same risk and the volatility target" width="1200" height="675" loading="lazy">
+      <figcaption>Growth of 1, log scale. The shaded strip is 2026: data that played no part in designing anything.</figcaption>
+    </figure>
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr><th scope="col">Portfolio</th><th scope="col">Sharpe</th><th scope="col">CAGR</th><th scope="col">Vol</th><th scope="col">Max DD</th><th scope="col">Calmar</th><th scope="col" class="grp">2026 Sharpe</th></tr>
+        </thead>
+        <tbody>
+          <tr class="us"><td>Vol target, GARCH</td><td>0.54</td><td>9.3%</td><td>14.0%</td><td>−42.7%</td><td>0.22</td><td class="grp">0.38</td></tr>
+          <tr><td>Vol target, EWMA</td><td>0.55</td><td>9.9%</td><td>14.8%</td><td>−42.5%</td><td>0.23</td><td class="grp">0.35</td></tr>
+          <tr><td>SPY at the same risk</td><td>0.51</td><td>8.9%</td><td>14.0%</td><td>−43.8%</td><td>0.20</td><td class="grp">0.81</td></tr>
+          <tr><td>SPY, buy and hold</td><td>0.51</td><td>10.7%</td><td>18.6%</td><td>−55.2%</td><td>0.19</td><td class="grp">0.81</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">1993–2025 sample unless marked. Calmar = CAGR / |max drawdown|. 2026 runs from January to October. SPY at the same risk = 75% SPY, 25% T-bills.</p>
+    <div class="col stack">
+      <p>Against holding SPY, it gives up 1.4 points of return a year and cuts the worst fall from −55% to −43%. The Sharpe barely moves.</p>
+    </div>
+    <figure>
+      <img src="img/03_drawdowns.png" alt="Drawdown chart of SPY, SPY at the same risk and the volatility target" width="1200" height="675" loading="lazy">
+      <figcaption>−43% at worst, against −44% for SPY at the same risk and −55% for SPY.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">Where it helps and where it hurts</p>
+    <h2>Softer crashes, smaller rebounds</h2>
+    <div class="col stack">
+      <p>It cushions the crashes a lot: 2008 costs −36% instead of −55%, and even the fast Covid crash −17% instead of −34%. But volatility is highest right at the bottom, so it holds little stock when the rebound comes: +32% in 2009 against +67%, +23% after Covid against +57%. And in February 2018 it was still heavily loaded after a very calm 2017, so it fell as much as the index.</p>
+    </div>
+    <figure>
+      <img src="img/05_crisis.png" alt="Bar chart of the return of SPY and the volatility target in eight crashes and rebounds from 1998 to 2022" width="1200" height="675" loading="lazy">
+      <figcaption>Peak to trough and trough to recovery. It misses about half of each rebound.</figcaption>
+    </figure>
+    <div class="col stack">
+      <p>Cutting risk always cuts the falls. So the fair rival isn't SPY, it's <strong>SPY at the same risk</strong>: 75% in the index and 25% in T-bills. Against that one, the volatility target earns 0.4 points more a year (9.3% against 8.9%) with a slightly shallower worst fall. That's the whole edge: real, but small. And the model doesn't matter: a plain EWMA, with nothing to estimate, does as well or a touch better.</p>
+    </div>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">What the engine checked</p>
+    <h2>58 checks, frozen before the run</h2>
+    <div class="col stack">
+      <p>YGGDRASIL runs the same 58 checks on every strategy, and every variant we looked at counts against it: 21 attempts here, including earlier volatility-scaling strategies on other assets.</p>
+    </div>
+    <div class="two">
+      <figure>
+        <img src="img/06_motor.png" alt="Bar chart of passed and failed checks per audit block" width="1200" height="675" loading="lazy">
+        <figcaption>Integrity, sensitivity, execution stress and limits come out clean. It controls the risk; it doesn't add return per unit of risk.</figcaption>
+      </figure>
+      <ul class="checks">
+        <li><span class="tag p">pass</span><span><strong>Not luck.</strong> The deflated Sharpe holds with 21 attempts counted, and other targets, horizons and bands all land close.</span></li>
+        <li><span class="tag p">pass</span><span><strong>Cheap to run.</strong> Costs ×5: 0.44. A day late or at the next open changes nothing.</span></li>
+        <li><span class="tag p">pass</span><span><strong>Tame.</strong> Worst quarter −15% (late 2018), worst month −10%.</span></li>
+        <li><span class="tag f">fail</span><span><strong>A small edge.</strong> Correlation 0.90 with the S&amp;P 500 and an alpha of about 1% a year that isn't statistically different from zero.</span></li>
+        <li><span class="tag f">fail</span><span><strong>Not steady.</strong> Positive in 23 of 33 years; without its best year the Sharpe drops to 0.47.</span></li>
+        <li><span class="tag f">fail</span><span><strong>Sample size and concentration, by construction.</strong> It never closes a trade, it only resizes, so the engine sees one single trade in 33 years. We read these two with nuance.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ledger" aria-label="Strengths and weaknesses">
+    <section>
+      <h3>What it does well</h3>
+      <ul>
+        <li>The risk stays close to the 15% target: 14% a year against 19% for the index.</li>
+        <li>Shallower crashes: −36% in 2008 against −55%, −17% in the Covid crash against −34%.</li>
+        <li>At the same risk it earns a little more than the index: 9.3% against 8.9% a year.</li>
+        <li>Simple and cheap: one ETF, turnover of about 3.6× the capital a year, and a plain EWMA works as well as the GARCH.</li>
+      </ul>
+    </section>
+    <section class="bad">
+      <h3>Where it falls short</h3>
+      <ul>
+        <li>It misses about half of every rebound: +32% in 2009 against +67%.</li>
+        <li>Still 90% the S&amp;P 500, and it can't prove it beats SPY at the same volatility.</li>
+        <li>Not steady: 10 losing years out of 33, and a calm year can leave it overloaded, as in February 2018.</li>
+        <li>2026 so far: +6.6% to October against +11.7% for SPY.</li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="verdict">
+    <div class="verdict-head">
+      <div class="stack">
+        <p class="eyebrow">The verdict</p>
+        <h2>A middle-ground strategy.</h2>
+      </div>
+      <div class="stamp mid" aria-label="Verdict: middle ground, below the YGGDRASIL bar">Audited by YGGDRASIL<b>Middle ground</b>below the bar · strategy 11</div>
+    </div>
+    <p>The recipe works as advertised: the risk stays close to 15%, the falls are shallower, and at the same risk it earns a little more than the index. If you hold the S&amp;P 500 and want a smoother ride, this is a clean, cheap way to get it, and you don't need a GARCH to do it.</p>
+    <p>It doesn't clear YGGDRASIL's bar and it doesn't convince us, but it isn't a bad strategy either. On the index, timing volatility mostly buys you comfort, not return: it softens the crashes and pays for it in the rebounds. Worth knowing and worth studying, not quite worth our capital.</p>
+  </section>
+
+  <footer class="cta">
+    <p class="eyebrow">Follow the series</p>
+    <h2>215 books to go</h2>
+    <p class="col">Every strategy we audit gets a file like this one, passed or not. The full report, with every test the engine ran, is in <a href="https://www.omaquant.com/research?cupon=OMAQUANT-10">OMA Research</a>. Star the repo to follow along, and share it for <strong>10% off any OMA Quant product</strong> with the code <span class="code">OMAQUANT-10</span>.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/HMphysics/Strategies-OMA-Quant">⭐ Star the repo</a>
+      <a class="btn" href="https://www.omaquant.com/pricing?cupon=OMAQUANT-10">OMA Quant · 10% off</a>
+      <a class="btn" href="https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility">Episode 12 on Substack</a>
+      <a class="btn" href="https://x.com/_HMPhysics_">Follow @_HMPhysics_</a>
+    </div>
+    <p class="fine">Book: Paul Söderlind, <em>Lecture Notes in Empirical Asset Pricing (PhD)</em>, University of St. Gallen, 2023, free to read on <a href="https://sites.google.com/site/paulsoderlindecon/home/courses">the author's website</a>; volatility models are chapter 7. The book belongs to its author. This is educational content, not financial advice. Backtests, however rigorous, do not guarantee future returns.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
