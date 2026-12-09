@@ -83,7 +83,7 @@ YGGDRASIL runs the same 58 checks on every strategy, and every variant we looked
 
 **Where it struggles**
 - **The edge is small.** It's still 90% the S&P 500 (correlation 0.90), with an alpha of about 1% a year that isn't statistically different from zero. Against SPY at the same volatility, it can't prove it's better.
-- **It's not steady.** Positive in 23 of 33 calendar years, and there are full years with a deeply negative Sharpe. Without its best year the Sharpe drops to 0.47.
+- **It's not steady.** It beat T-bills in only 23 of 33 calendar years, and there are full years with a deeply negative Sharpe. Without its best year the Sharpe drops to 0.47.
 - **2026 so far.** +6.6% to October against +11.7% for SPY: a fast market that kept it under-invested.
 - **The wrong shape for two tests.** The engine counts trades from open to close, and this strategy never closes: it only resizes. So it sees one single trade in 33 years and fails the sample-size and concentration tests by construction. We read those two with nuance; the verdict doesn't depend on them.
 
@@ -109,7 +109,7 @@ The recipe works as advertised: the risk stays close to 15%, the falls are shall
 
 **El motor.** 58 comprobaciones y 21 intentos contados.
 - Lo bueno: datos y código limpios, no es suerte, apenas cambia con los parámetros y aguanta costes ×5 (Sharpe 0,44) y el retraso.
-- Lo malo: sigue siendo un 90 % S&P 500, el alfa no es significativo, es positiva solo en 23 de 33 años y en 2026 va +6,6 % frente al +11,7 % del SPY. Las pruebas de tamaño de muestra y concentración fallan por construcción, porque el motor ve una sola operación en 33 años.
+- Lo malo: sigue siendo un 90 % S&P 500, el alfa no es significativo, solo bate a las letras en 23 de 33 años y en 2026 va +6,6 % frente al +11,7 % del SPY. Las pruebas de tamaño de muestra y concentración fallan por construcción, porque el motor ve una sola operación en 33 años.
 
 **Veredicto: 🟡 estrategia media.** Hace exactamente lo que promete: riesgo estable y caídas más suaves. Pero en el índice, gestionar la volatilidad compra tranquilidad, no rentabilidad. Para conocerla y estudiarla, sí; para meterle capital, todavía no.
 
