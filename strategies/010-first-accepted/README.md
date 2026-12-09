@@ -15,7 +15,7 @@
 
 ## What it is, in general
 
-A long-only portfolio of liquid ETFs. It spreads its risk across several sources of return that barely move together, and keeps that risk balanced so no single one drives the result. It runs quietly, at about 5% volatility, and doesn't try to call the market.
+A portfolio of liquid ETFs. It spreads its risk across several sources of return that barely move together, and keeps that risk balanced so no single one drives the result. It runs quietly, at about 5% volatility, and doesn't try to call the market.
 
 ![The first strategy to pass the engine](img/01_curvas.png)
 
@@ -82,7 +82,7 @@ It was re-audited after we corrected how the engine measures portfolios with sev
 > [!NOTE]
 > Es la primera estrategia de la serie que acepta YGGDRASIL, así que es una que operaríamos de verdad. Aquí están las pruebas. **Qué lleva, sus reglas y el informe completo del motor están en [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10)**.
 
-**Qué es, en general.** Una cartera solo compradora de ETF líquidos. Reparte el riesgo entre varias fuentes de rentabilidad que apenas se mueven juntas y lo mantiene equilibrado, para que ninguna mande sola. Va tranquila, en torno al 5 % de volatilidad, y no intenta adivinar el mercado.
+**Qué es, en general.** Una cartera de ETF líquidos. Reparte el riesgo entre varias fuentes de rentabilidad que apenas se mueven juntas y lo mantiene equilibrado, para que ninguna mande sola. Va tranquila, en torno al 5 % de volatilidad, y no intenta adivinar el mercado.
 
 **Los números** (marzo de 2009 a diciembre de 2025, costes de 10 pb):
 
