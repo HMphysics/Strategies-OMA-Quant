@@ -58,7 +58,7 @@ Scaled to 10% volatility over June 2010 to 2025, the years all eight share, SPY 
 An excellent free textbook on building portfolios: its risk tools work as promised. It isn't a source of alpha, and never claims to be.
 
 > [!TIP]
-> **Update, episode 11: one accepted.** After the eight, we built one more strategy from what this book taught us: **[MÍMIR](../../strategies/010-mimir)**, the first strategy of the series accepted by YGGDRASIL. Book 1 now stands at **10 audited, 1 accepted**. Its recipe is in [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10).
+> **Update, episode 11: one accepted.** After the eight, we built one more strategy from what this book taught us: **[strategy 10](../../strategies/010-first-accepted)**, the first strategy of the series accepted by YGGDRASIL. Book 1 now stands at **10 audited, 1 accepted**. Its recipe is in [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10).
 
 ---
 
@@ -75,7 +75,7 @@ An excellent free textbook on building portfolios: its risk tools work as promis
 **Veredicto del libro 1: cero aceptadas, tres a medio camino, cinco no aceptadas.** Un libro excelente para construir carteras; no es una fuente de alfa, ni lo pretende.
 
 > [!TIP]
-> **Actualización, episodio 11: una aceptada.** Después de las ocho construimos una más con lo que enseña este libro: **[MÍMIR](../../strategies/010-mimir)**, la primera estrategia de la serie que acepta YGGDRASIL. El libro 1 queda en **10 auditadas, 1 aceptada**. Su receta está en [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10).
+> **Actualización, episodio 11: una aceptada.** Después de las ocho construimos una más con lo que enseña este libro: **[la estrategia 10](../../strategies/010-first-accepted)**, la primera estrategia de la serie que acepta YGGDRASIL. El libro 1 queda en **10 auditadas, 1 aceptada**. Su receta está en [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10).
 
 ---
 

@@ -1,17 +1,17 @@
 <div align="center">
 
-# Strategy 10 · MÍMIR ✅
+# Strategy 10 · The first one to pass ✅
 
-**216 Quant Books · Episode 11** · The first strategy of the series to pass · Built from what book 1 taught us · Daniel P. Palomar, *Portfolio Optimization* (2025)
+**216 Quant Books · Episode 11** · Built from what book 1 taught us · Daniel P. Palomar, *Portfolio Optimization* (2025)
 
-**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-11-mimir)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)** · **[🔑 The recipe, in OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10)**
+**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-11-the-first)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)** · **[🔑 The recipe, in OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10)**
 
 </div>
 
 > **English** below · **[Español más abajo](#-español)**
 
 > [!NOTE]
-> **MÍMIR**, named after the Norse well of wisdom Odin gave an eye to drink from, is the first strategy of the series accepted by YGGDRASIL, so it's one we'd actually run. This file shows the evidence. **What it holds, its rules and the complete engine report are in [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10)**.
+> This is the first strategy of the series accepted by YGGDRASIL, so it's one we'd actually run. This file shows the evidence. **What it holds, its rules and the complete engine report are in [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10)**.
 
 ## What it is, in general
 
@@ -23,7 +23,7 @@ A long-only portfolio of liquid ETFs. It spreads its risk across several sources
 
 | | Sharpe | CAGR | Vol | Max DD | Calmar | 2026 Sharpe |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
-| **MÍMIR** | **0.92** | **5.8%** | **4.9%** | **−6.0%** | **0.97** | **1.51** |
+| **Strategy 10** | **0.92** | **5.8%** | **4.9%** | **−6.0%** | **0.97** | **1.51** |
 | SPY at the same risk | 0.89 | 5.6% | 4.9% | −10.2% | 0.55 | 1.00 |
 | SPY, buy and hold | 0.89 | 16.6% | 17.6% | −33.7% | 0.49 | 1.00 |
 
@@ -80,7 +80,7 @@ It was re-audited after we corrected how the engine measures portfolios with sev
 ## 🇪🇸 Español
 
 > [!NOTE]
-> **MÍMIR**, por el pozo de la sabiduría por el que Odín dio un ojo, es la primera estrategia de la serie que acepta YGGDRASIL, así que es una que operaríamos de verdad. Aquí están las pruebas. **Qué lleva, sus reglas y el informe completo del motor están en [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10)**.
+> Es la primera estrategia de la serie que acepta YGGDRASIL, así que es una que operaríamos de verdad. Aquí están las pruebas. **Qué lleva, sus reglas y el informe completo del motor están en [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10)**.
 
 **Qué es, en general.** Una cartera solo compradora de ETF líquidos. Reparte el riesgo entre varias fuentes de rentabilidad que apenas se mueven juntas y lo mantiene equilibrado, para que ninguna mande sola. Va tranquila, en torno al 5 % de volatilidad, y no intenta adivinar el mercado.
 
@@ -88,7 +88,7 @@ It was re-audited after we corrected how the engine measures portfolios with sev
 
 | | Sharpe | Rentab. anual | Vol. | Caída máx. | 2026 Sharpe |
 |---|:-:|:-:|:-:|:-:|:-:|
-| **MÍMIR** | **0,92** | **5,8 %** | **4,9 %** | **−6,0 %** | **1,51** |
+| **Estrategia 10** | **0,92** | **5,8 %** | **4,9 %** | **−6,0 %** | **1,51** |
 | SPY al mismo riesgo | 0,89 | 5,6 % | 4,9 % | −10,2 % | 1,00 |
 | SPY | 0,89 | 16,6 % | 17,6 % | −33,7 % | 1,00 |
 
