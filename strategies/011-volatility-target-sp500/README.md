@@ -4,7 +4,7 @@
 
 **216 Quant Books · Episode 12** · Book 2 · Paul Söderlind, *Lecture Notes in Empirical Asset Pricing* (2023)
 
-**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility)** · **[🧵 Thread on X](<URL HILO>)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
+**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility)** · **[🧵 Thread on X](https://x.com/_HMPhysics_/status/2130992941028049278)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
 
 </div>
 
