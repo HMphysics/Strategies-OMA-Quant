@@ -47,7 +47,7 @@ Want the same engine on **your own strategies**? That's **[OMA Lab](https://www.
 
 | # | Strategy | Source book | Type | Assets | Sharpe | Max DD | File |
 |:-:|---|---|---|---|:-:|:-:|:-:|
-| | *None yet* | | | | | | |
+| 10 | **The first one to pass** · recipe in [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10) | Built from book 1, Palomar (2025) | Multi-asset, balanced risk | Liquid ETFs | 0.92 | −6.0% | [open](strategies/010-first-accepted) |
 
 > For strategies that pass we publish **what** they do and **how they scored**. The exact rules, the code and the live signals are for **[OMA Capital](https://www.omaquant.com/capital?cupon=OMAQUANT-10)** members.
 
@@ -140,7 +140,7 @@ El resultado es un veredicto fiable en los dos sentidos: cuando una estrategia p
 
 | # | Estrategia | Libro de origen | Tipo | Activos | Sharpe | Máx. DD | Ficha |
 |:-:|---|---|---|---|:-:|:-:|:-:|
-| | *Todavía ninguna* | | | | | | |
+| 10 | **La primera que pasa** · receta en [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10) | Nace del libro 1, Palomar (2025) | Multiactivo, riesgo equilibrado | ETF líquidos | 0,92 | −6,0 % | [abrir](strategies/010-first-accepted) |
 
 > De las que pasan publicamos **qué hacen** y **cómo les ha ido** en la auditoría. Las reglas, el código y las señales en directo son para los miembros de **[OMA Capital](https://www.omaquant.com/capital?cupon=OMAQUANT-10)**.
 
