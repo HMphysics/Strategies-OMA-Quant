@@ -13,6 +13,7 @@
 | 9 | Risk parity with a trend filter, at 10% volatility (variant of 4) | [009-risk-parity-trend-10vol](009-risk-parity-trend-10vol) |
 | 10 | ✅ **The first one to pass** (recipe in [OMA Research](https://www.omaquant.com/research?cupon=OMAQUANT-10)) | [010-first-accepted](010-first-accepted) |
 | 11 | Volatility targeting on the S&P 500 | [011-volatility-target-sp500](011-volatility-target-sp500) |
+| 12 | One-month momentum across S&P 500 sectors | [012-sector-momentum](012-sector-momentum) |
 
 **EN** · One folder per audited strategy, passed or not, with its full report. Each card says what the strategy does, which book it comes from and how it scored in the audit (curve, metrics, verdict). The exact rules, the code and the live signals are in **[OMA Capital](https://www.omaquant.com/capital?cupon=OMAQUANT-10)**. With **`OMAQUANT-10`** you get 10% off.
 
