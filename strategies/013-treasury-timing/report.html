@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timing Treasury bonds with forward rates · Strategy File 13</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an audit dossier. One narrow reading column, figures break wider, a stamped verdict up top.
+   Single deliberate dark look (OMA navy + gold), every color set explicitly. */
+:root {
+  --ink: #0b1626;        /* page ground, OMA navy */
+  --panel: #101f34;      /* raised surfaces */
+  --line: #22344f;       /* hairlines */
+  --text: #e9edf2;
+  --muted: #93a3b8;
+  --gold: #c9a227;       /* accent: the strategy */
+  --pass: #2fae86;
+  --fail: #e5534b;
+  --mid: #f2c94c;        /* middle-ground verdict */
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--text); font: 400 1rem/1.65 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 3.5rem; }
+.col { max-width: 68ch; }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.02; font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font: 500 0.78rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.stack { display: grid; gap: 1rem; }
+
+/* hero */
+.hero { display: grid; gap: 1.4rem; }
+.hero-top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; justify-content: space-between; }
+.hero-top > div { min-width: 0; flex: 1 1 520px; display: grid; gap: 1rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.stamp { flex: 0 0 auto; border: 2px solid var(--fail); color: var(--fail); padding: 0.7rem 1rem; transform: rotate(-3deg);
+  font: 600 0.8rem/1.35 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+.stamp.mid { border-color: var(--mid); color: var(--mid); }
+.stamp b { display: block; font: 700 1.6rem/1.1 var(--display); letter-spacing: 0.08em; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.fig { background: var(--panel); padding: 1rem 1.1rem; display: grid; gap: 0.2rem; }
+.fig .k { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.fig .v { font: 600 1.9rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.fig .s { font-size: 0.85rem; color: var(--muted); }
+.gold { color: var(--gold); }
+
+/* figures */
+figure { margin: 0; display: grid; gap: 0.6rem; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+figcaption { font-size: 0.88rem; color: var(--muted); max-width: 72ch; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; }
+.two > * { min-width: 0; }
+
+/* table */
+.tablebox { overflow-x: auto; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.6rem 0.8rem; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--panel); }
+tbody tr:last-child td { border-bottom: 0; }
+tr.us td { color: var(--gold); font-weight: 600; }
+td.grp { border-left: 1px solid var(--line); }
+
+/* pros/cons */
+.ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.ledger section { border-top: 3px solid var(--pass); padding-top: 1rem; display: grid; gap: 0.8rem; min-width: 0; }
+.ledger section.bad { border-top-color: var(--fail); }
+.ledger ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.6rem; }
+
+/* engine list */
+.checks { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.8rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.tag { font: 600 0.7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 0.15rem 0.4rem; text-align: center; }
+.tag.f { color: var(--fail); border: 1px solid var(--fail); }
+.tag.p { color: var(--pass); border: 1px solid var(--pass); }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); background: var(--panel); padding: 1.6rem; display: grid; gap: 1rem; }
+.verdict h2 { color: var(--gold); }
+.verdict-head { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
+.verdict-head > .stack { flex: 1 1 420px; min-width: 0; }
+
+/* cta */
+.cta { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.1rem; border: 1px solid var(--gold); color: var(--text); text-decoration: none; font-weight: 600; }
+.btn.primary { background: var(--gold); color: var(--ink); }
+.code { font: 600 1rem var(--mono); color: var(--gold); letter-spacing: 0.06em; }
+.fine { font-size: 0.8rem; color: var(--muted); max-width: 80ch; }
+@media (prefers-reduced-motion: no-preference) { .stamp { transition: transform .3s; } .stamp:hover { transform: rotate(0deg); } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">216 Quant Books · Episode 14 · Book 2 · Strategy 13 of the series</p>
+    <div class="hero-top">
+      <div>
+        <h1>Timing Treasury bonds with forward rates</h1>
+        <p class="lede">From chapter 11 of Paul Söderlind's <em>Lecture Notes in Empirical Asset Pricing</em> (2023). The yield curve explains 13 to 14% of next year's bond returns, in sample. Can you trade it?</p>
+      </div>
+    </div>
+    <div class="figures">
+      <div class="fig"><span class="k">Sharpe</span><span class="v gold">0.45</span><span class="s">IEF 0.30 · 30% IEF 0.30</span></div>
+      <div class="fig"><span class="k">CAGR</span><span class="v">3.3%</span><span class="s">IEF 3.5% · T-bills 1.6%</span></div>
+      <div class="fig"><span class="k">Max drawdown</span><span class="v gold">−14.4%</span><span class="s">IEF −23.9% · 30% IEF −6.6%</span></div>
+      <div class="fig"><span class="k">Time in bonds</span><span class="v">30%</span><span class="s">15 round trips in 23 years</span></div>
+    </div>
+    <p class="fine">Sample September 2002 to 31 December 2025, IEF or T-bills, monthly decision, long only, no leverage, 10 bp per side. Same engine and costs for every line.</p>
+  </header>
+
+  <section class="stack">
+    <p class="eyebrow">How it plays</p>
+    <h2>Bonds when the curve pays for it, T-bills when it doesn't</h2>
+    <div class="col stack">
+      <p>At the end of every month, a regression on the Federal Reserve's zero-coupon curve forecasts how much 2- to 5-year Treasuries will beat T-bills over the next year. It uses the 1-year yield and the forward rates for years 2 to 5, with every month since 1962 and only years that have already ended. <strong>If the forecast is above zero, the strategy holds IEF, the 7- to 10-year Treasury ETF. If not, it holds T-bills.</strong></p>
+      <p>It's patient. It can sit in T-bills for years: from May 2005 to April 2009, from May 2017 to February 2021, and from August 2022 to July 2026.</p>
+    </div>
+    <figure>
+      <img src="img/01_curvas.png" alt="Growth of one dollar in T-bills, IEF and the forward-rate timing strategy, with the periods in bonds shaded" width="1200" height="675" loading="lazy">
+      <figcaption>Growth of 1. The shaded periods are the months in Treasury bonds. 2026 played no part in designing anything.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">The record</p>
+    <h2>Almost the same money, with a much smaller fall</h2>
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr><th scope="col">Portfolio</th><th scope="col">Sharpe</th><th scope="col">CAGR</th><th scope="col">Vol</th><th scope="col">Max DD</th><th scope="col">Calmar</th><th scope="col" class="grp">2026</th></tr>
+        </thead>
+        <tbody>
+          <tr class="us"><td>Forward-rate timing</td><td>0.45</td><td>3.3%</td><td>3.9%</td><td>−14.4%</td><td>0.23</td><td class="grp">−0.2%</td></tr>
+          <tr><td>Same forecast, sized by strength</td><td>0.37</td><td>2.3%</td><td>1.9%</td><td>−8.5%</td><td>0.27</td><td class="grp">3.2%</td></tr>
+          <tr><td>Curve slope only (5y minus 1y)</td><td>0.35</td><td>3.5%</td><td>5.7%</td><td>−18.9%</td><td>0.19</td><td class="grp">−1.2%</td></tr>
+          <tr><td>30% IEF, always</td><td>0.30</td><td>2.2%</td><td>2.1%</td><td>−6.6%</td><td>0.34</td><td class="grp">0.9%</td></tr>
+          <tr><td>IEF, buy and hold</td><td>0.30</td><td>3.5%</td><td>6.8%</td><td>−23.9%</td><td>0.15</td><td class="grp">−3.5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">2002–2025 sample unless marked. Calmar = CAGR / |max drawdown|. 2026 is the return from January to 19 October.</p>
+    <figure>
+      <img src="img/03_caidas.png" alt="Drawdown chart of IEF and the forward-rate timing strategy" width="1200" height="675" loading="lazy">
+      <figcaption>−14% at worst, in June 2022. IEF kept falling until October 2023, to −24%.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">Where it helps and where it hurts</p>
+    <h2>It halves the worst year and misses most of the best</h2>
+    <div class="col stack">
+      <p>It beat IEF in 16 of 24 calendar years and more than halved the worst one: −7% in 2022 against −15%. The price is missing most of the best bond years: +1% against +18% in 2008, 0% against +10% in 2020.</p>
+    </div>
+    <figure>
+      <img src="img/04_anios.png" alt="Bar chart of the yearly return of IEF and the strategy from 2002 to 2026" width="1200" height="675" loading="lazy">
+      <figcaption>Return by calendar year. 2002 from September; 2026 to 19 October.</figcaption>
+    </figure>
+    <div class="col stack">
+      <p>Holding fewer bonds always cuts the falls. So the fair rival has the same bonds on average: <strong>30% in IEF all the time</strong>. That one earns 2.2% a year with a worst fall of −7%. The timing adds 1.1 points a year, but it also doubles the fall, because when it buys it goes all in.</p>
+    </div>
+    <figure>
+      <img src="img/05_comparacion.png" alt="Bar chart of the Sharpe ratio of the strategy, two simpler rules, IEF and a fixed 30% in IEF" width="1200" height="675" loading="lazy">
+      <figcaption>The forward rates beat the simpler rules, by little.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">Does the forecast really forecast?</p>
+    <h2>On its own target, it fails</h2>
+    <div class="col stack">
+      <p>With all the data, the regression explains 16% of the next year's excess return, close to the book's number. Out of sample, with the forecasts the strategy made month by month, <strong>the R² is −47%</strong>: worse than using the plain historical average. After a "buy" month, bonds beat T-bills by 0.6% over the next year. After a "stay out" month, by 0.7%.</p>
+      <p>The strategy trades a longer bond and decides every month, so a good run is possible even if the one-year forecast fails. With 15 trades, luck is possible too.</p>
+    </div>
+    <figure>
+      <img src="img/02_prevision.png" alt="Line chart of the forecast excess return and the realised one over the following year" width="1200" height="675" loading="lazy">
+      <figcaption>The forecast (gold) and what bonds earned over T-bills in the following year (green).</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">What the engine checked</p>
+    <h2>58 checks, frozen before the run</h2>
+    <div class="col stack">
+      <p>YGGDRASIL runs the same 58 checks on every strategy, and every variant we looked at counts against it: 16 attempts here.</p>
+    </div>
+    <div class="two">
+      <figure>
+        <img src="img/06_motor.png" alt="Bar chart of passed and failed checks per audit block" width="1200" height="675" loading="lazy">
+        <figcaption>Clean data, cheap to run and better timed than chance. Too few trades to trust it.</figcaption>
+      </figure>
+      <ul class="checks">
+        <li><span class="tag p">pass</span><span><strong>Better than chance.</strong> Shuffle the same in-and-out periods around the calendar and fewer than 3% of the shuffles do as well.</span></li>
+        <li><span class="tag p">pass</span><span><strong>Easy to run.</strong> 1.3 times its capital a year. A day late or at the next open doesn't hurt it.</span></li>
+        <li><span class="tag p">pass</span><span><strong>Better than its own bond.</strong> More Sharpe and a smaller fall than IEF; an alpha of 1.1% a year, just short of significant.</span></li>
+        <li><span class="tag f">fail</span><span><strong>15 trades.</strong> Too few to tell skill from luck. Without the 5 best, the Sharpe drops to 0.13.</span></li>
+        <li><span class="tag f">fail</span><span><strong>Deflated Sharpe.</strong> It falls just short once the 16 attempts are counted.</span></li>
+        <li><span class="tag f">fail</span><span><strong>Where you draw the line matters.</strong> One more point of forecast before buying: 0.40. One less: 0.25.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ledger" aria-label="Strengths and weaknesses">
+    <section>
+      <h3>What it does well</h3>
+      <ul>
+        <li>Nearly the return of holding Treasuries: 3.3% a year against 3.5%.</li>
+        <li>A much smaller worst fall: −14% against −24%.</li>
+        <li>In bonds only 30% of the time, with T-bills the rest.</li>
+        <li>Simple and cheap: one ETF and 15 round trips in 23 years.</li>
+      </ul>
+    </section>
+    <section class="bad">
+      <h3>Where it falls short</h3>
+      <ul>
+        <li>The forecast behind it fails out of sample.</li>
+        <li>15 trades are too few, and 5 of them make most of the result.</li>
+        <li>It misses most of the best bond years, 2008 above all.</li>
+        <li>2026 so far: −0.2% to 19 October, against +2.9% for T-bills.</li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="verdict">
+    <div class="verdict-head">
+      <div class="stack">
+        <p class="eyebrow">The verdict</p>
+        <h2>A middle-ground strategy.</h2>
+      </div>
+      <div class="stamp mid" aria-label="Verdict: middle ground, below the YGGDRASIL bar">Audited by YGGDRASIL<b>Middle ground</b>below the bar · strategy 13</div>
+    </div>
+    <p>It does something useful: nearly the return of holding Treasuries, with a much smaller worst fall and less than a third of the time at risk. If you own bonds for the long run, a rule that steps aside when the curve doesn't pay you for waiting isn't a bad idea.</p>
+    <p>It doesn't clear YGGDRASIL's bar and it doesn't convince us. The forecast behind it fails on its own target, and 15 trades can't prove that the rest is skill. A famous in-sample result is a good reason to test an idea, not a reason to trade it.</p>
+  </section>
+
+  <footer class="cta">
+    <p class="eyebrow">Follow the series</p>
+    <h2>215 books to go</h2>
+    <p class="col">Every strategy we audit gets a file like this one, passed or not. The full report, with every test the engine ran, is in <a href="https://www.omaquant.com/research?cupon=OMAQUANT-10">OMA Research</a>. Star the repo to follow along, and share it for <strong>10% off any OMA Quant product</strong> with the code <span class="code">OMAQUANT-10</span>.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/HMphysics/Strategies-OMA-Quant">⭐ Star the repo</a>
+      <a class="btn" href="https://www.omaquant.com/pricing?cupon=OMAQUANT-10">OMA Quant · 10% off</a>
+      <a class="btn" href="<URL SUBSTACK>">Episode 14 on Substack</a>
+      <a class="btn" href="https://x.com/_HMPhysics_">Follow @_HMPhysics_</a>
+    </div>
+    <p class="fine">Book: Paul Söderlind, <em>Lecture Notes in Empirical Asset Pricing (PhD)</em>, University of St. Gallen, 2023, free to read on <a href="https://sites.google.com/site/paulsoderlindecon/home/courses">the author's website</a>; the Cochrane-Piazzesi factor is section 11.2.3. Yields: Gürkaynak, Sack and Wright (Federal Reserve), posted a few days after each date. The book belongs to its author. This is educational content, not financial advice. Backtests, however rigorous, do not guarantee future returns.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
