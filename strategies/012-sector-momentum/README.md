@@ -61,7 +61,7 @@ Keeping only the long side doesn't rescue it either. Buying the 3 best sectors e
 
 ![Long only, against the sectors it picks from](img/04_largo.png)
 
-2026 is its best year: +6.5% to October for the long-short, +29% for the long-only version against +18% for the nine sectors. One good year doesn't undo the other 27.
+2026 is a good year for it: +5.4% to October for the long-short, though 2005, 2020 and 2024 were better, and +29% for the long-only version against +18% for the nine sectors. One good year doesn't undo 27.
 
 ## What the engine checked
 
@@ -98,7 +98,7 @@ The book's result is real, but it lives in small stocks and before costs. On the
 
 **Cómo juega.** Cada semana, largo en los 3 sectores que más subieron en las últimas 21 sesiones y corto en los 3 que menos, a igual peso y con exposición bruta 1 (una sexta parte del capital en cada posición). 10 pb por lado. Rota unas 33 veces el capital al año.
 
-**Resultados 1999-2025.** Sharpe −0,67, −3,7 % al año y caída máxima del −66 %. Sin costes, −0,5 % al año: tampoco gana. Los dos mejores sectores del último mes quedan unos 9 pb por debajo de la media la semana siguiente y el peor la bate en 8 pb: una pequeña reversión, no momentum. Diaria, como en el libro, es peor (−1,47 con costes). Solo larga, en los 3 mejores, gana un 2,8 % al año frente al 9,1 % de los nueve sectores a igual peso. 2026 es su mejor año (+6,5 % hasta octubre), pero un año no deshace los otros 27.
+**Resultados 1999-2025.** Sharpe −0,67, −3,7 % al año y caída máxima del −66 %. Sin costes, −0,5 % al año: tampoco gana. Los dos mejores sectores del último mes quedan unos 9 pb por debajo de la media la semana siguiente y el peor la bate en 8 pb: una pequeña reversión, no momentum. Diaria, como en el libro, es peor (−1,47 con costes). Solo larga, en los 3 mejores, gana un 2,8 % al año frente al 9,1 % de los nueve sectores a igual peso. 2026 es un buen año (+5,4 % hasta octubre), aunque 2005, 2020 y 2024 fueron mejores, y un año no deshace 27.
 
 **El motor.** 58 comprobaciones y 19 intentos contados.
 - Lo bueno: datos y código limpios, neutral de verdad frente al mercado (correlación −0,23) y oscilaciones pequeñas (volatilidad del 8 %).
