@@ -70,13 +70,14 @@ Passed or not, each one gets a full file: the idea, how it plays, the record, wh
 | 11 | Volatility targeting on the S&P 500 | Söderlind, *Empirical Asset Pricing* (2023) | 🟡 Middle ground | [open](strategies/011-volatility-target-sp500) |
 | 12 | One-month momentum across S&P 500 sectors | Söderlind, *Empirical Asset Pricing* (2023) | Not accepted | [open](strategies/012-sector-momentum) |
 | 13 | Timing Treasury bonds with forward rates | Söderlind, *Empirical Asset Pricing* (2023) | 🟡 Middle ground | [open](strategies/013-treasury-timing) |
+| 14 | Timing the S&P 500 with the variance premium | Söderlind, *Empirical Asset Pricing* (2023) | Not accepted | [open](strategies/014-variance-premium-spy) |
 
 ### 📖 Series progress
 
 | Book | Author | Strategies audited | Passed | Episodes |
 |:-:|---|:-:|:-:|:-:|
 | 1 · *Portfolio Optimization: Theory and Application* | Daniel P. Palomar | 10 · [closed](books/001-portfolio-optimization) | **1** | [0](https://hmaquant.substack.com/p/216-quant-books-episode-0-reading) · [1](https://hmaquant.substack.com/p/216-quant-books-episode-1-risk-parity) · [2](https://hmaquant.substack.com/p/216-quant-books-episode-2-pairs-trading) · [3](https://hmaquant.substack.com/p/216-quant-books-episode-3-momentum) · [4](https://hmaquant.substack.com/p/216-quant-books-episode-4-risk-parity) · [5](https://hmaquant.substack.com/p/216-quant-books-episode-5-the-pairs) · [6](https://hmaquant.substack.com/p/216-quant-books-episode-6-minimum) · [7](https://hmaquant.substack.com/p/216-quant-books-episode-7-pairs-trading) · [8](https://hmaquant.substack.com/p/216-quant-books-episode-8-the-enhanced) · [9](https://hmaquant.substack.com/p/216-quant-books-episode-9-closing) · [10](https://hmaquant.substack.com/p/216-quant-books-episode-10-risk-parity) · [11](https://hmaquant.substack.com/p/216-quant-books-episode-11-the-first) |
-| 2 · *Lecture Notes in Empirical Asset Pricing* | Paul Söderlind | 3 · [in progress](books/002-empirical-asset-pricing) | 0 | [12](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility) · [13](https://hmaquant.substack.com/p/216-quant-books-episode-13-sector) · [14](https://hmaquant.substack.com/p/216-quant-books-episode-14-timing) |
+| 2 · *Lecture Notes in Empirical Asset Pricing* | Paul Söderlind | 4 · [in progress](books/002-empirical-asset-pricing) | 0 | [12](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility) · [13](https://hmaquant.substack.com/p/216-quant-books-episode-13-sector) · [14](https://hmaquant.substack.com/p/216-quant-books-episode-14-timing) · [15](https://hmaquant.substack.com/p/216-quant-books-episode-15-variance) |
 
 <sub>Reading order: first the books that propose strategies directly, then the techniques, and the foundations last.</sub>
 
@@ -165,13 +166,14 @@ Pasen o no, cada una tiene su ficha completa: la idea, cómo juega, los resultad
 | 11 | Volatilidad objetivo en el S&P 500 | Söderlind, *Empirical Asset Pricing* (2023) | 🟡 Media | [abrir](strategies/011-volatility-target-sp500) |
 | 12 | Momentum de un mes entre los sectores del S&P 500 | Söderlind, *Empirical Asset Pricing* (2023) | No aceptada | [abrir](strategies/012-sector-momentum) |
 | 13 | Bonos del Tesoro o letras según los tipos forward | Söderlind, *Empirical Asset Pricing* (2023) | 🟡 Media | [abrir](strategies/013-treasury-timing) |
+| 14 | SPY o letras según la prima de varianza | Söderlind, *Empirical Asset Pricing* (2023) | No aceptada | [abrir](strategies/014-variance-premium-spy) |
 
 ### 📖 Progreso de la serie
 
 | Libro | Autor | Estrategias auditadas | Pasan | Episodios |
 |:-:|---|:-:|:-:|:-:|
 | 1 · *Portfolio Optimization: Theory and Application* | Daniel P. Palomar | 10 · [cerrado](books/001-portfolio-optimization) | **1** | [0](https://hmaquant.substack.com/p/216-quant-books-episode-0-reading) · [1](https://hmaquant.substack.com/p/216-quant-books-episode-1-risk-parity) · [2](https://hmaquant.substack.com/p/216-quant-books-episode-2-pairs-trading) · [3](https://hmaquant.substack.com/p/216-quant-books-episode-3-momentum) · [4](https://hmaquant.substack.com/p/216-quant-books-episode-4-risk-parity) · [5](https://hmaquant.substack.com/p/216-quant-books-episode-5-the-pairs) · [6](https://hmaquant.substack.com/p/216-quant-books-episode-6-minimum) · [7](https://hmaquant.substack.com/p/216-quant-books-episode-7-pairs-trading) · [8](https://hmaquant.substack.com/p/216-quant-books-episode-8-the-enhanced) · [9](https://hmaquant.substack.com/p/216-quant-books-episode-9-closing) · [10](https://hmaquant.substack.com/p/216-quant-books-episode-10-risk-parity) · [11](https://hmaquant.substack.com/p/216-quant-books-episode-11-the-first) |
-| 2 · *Lecture Notes in Empirical Asset Pricing* | Paul Söderlind | 3 · [en curso](books/002-empirical-asset-pricing) | 0 | [12](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility) · [13](https://hmaquant.substack.com/p/216-quant-books-episode-13-sector) · [14](https://hmaquant.substack.com/p/216-quant-books-episode-14-timing) |
+| 2 · *Lecture Notes in Empirical Asset Pricing* | Paul Söderlind | 4 · [en curso](books/002-empirical-asset-pricing) | 0 | [12](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility) · [13](https://hmaquant.substack.com/p/216-quant-books-episode-13-sector) · [14](https://hmaquant.substack.com/p/216-quant-books-episode-14-timing) · [15](https://hmaquant.substack.com/p/216-quant-books-episode-15-variance) |
 
 <sub>Orden de lectura: primero los libros que proponen estrategias directas, luego las técnicas y al final los fundamentos.</sub>
 
