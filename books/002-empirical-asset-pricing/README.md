@@ -4,7 +4,7 @@
 
 **216 Quant Books · From episode 12** · Book 2 of 216 · Paul Söderlind, *Lecture Notes in Empirical Asset Pricing (PhD)* (University of St. Gallen, 2023)
 
-**[📖 Episode 12 on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility)** · **[📖 Episode 13](https://hmaquant.substack.com/p/216-quant-books-episode-13-sector)** · **[📖 Episode 14](https://hmaquant.substack.com/p/216-quant-books-episode-14-timing)** · **[📖 Episode 15](https://hmaquant.substack.com/p/216-quant-books-episode-15-variance)** · **[📚 The book, free on the author's website](https://sites.google.com/site/paulsoderlindecon/home/courses)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
+**[📖 Episode 12 on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility)** · **[📖 Episode 13](https://hmaquant.substack.com/p/216-quant-books-episode-13-sector)** · **[📖 Episode 14](https://hmaquant.substack.com/p/216-quant-books-episode-14-timing)** · **[📖 Episode 15](https://hmaquant.substack.com/p/216-quant-books-episode-15-variance)** · **[📖 Episode 16](https://hmaquant.substack.com/p/216-quant-books-episode-16-low-beta)** · **[📚 The book, free on the author's website](https://sites.google.com/site/paulsoderlindecon/home/courses)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
 
 </div>
 
@@ -24,8 +24,9 @@ Most chapters teach how to *test* an idea, not how to trade it, and the author i
 | 12 | One-month momentum across S&P 500 sectors | 5 | 1999-2025 | −0.67 | 0.41 (SPY) | −65.7% | −55.2% | 0.36 | Not accepted | [open](../../strategies/012-sector-momentum) |
 | 13 | Timing Treasury bonds with forward rates | 11 | 2002-2025 | 0.45 | 0.30 (IEF) | −14.4% | −23.9% | −1.32 | 🟡 Middle ground | [open](../../strategies/013-treasury-timing) |
 | 14 | Timing the S&P 500 with the variance premium | 7 | 1993-2025 | 0.52 | 0.51 (SPY) | −42.9% | −55.2% | 0.85 | Not accepted | [open](../../strategies/014-variance-premium-spy) |
+| 15 | Buying the low-beta Nasdaq-100 | 8 | 2007-2025 | 0.57 | 0.71 (QQQ) | −45.0% | −53.4% | −0.12 | Not accepted | [open](../../strategies/015-low-beta-ndx) |
 
-<sub>10 bp per side. Index: buying SPY over the same years, or IEF (7- to 10-year Treasuries) for strategy 13. 2026 is unseen data. Sharpe over the T-bill rate.</sub>
+<sub>10 bp per side. Index: buying SPY over the same years, or IEF (7- to 10-year Treasuries) for strategy 13, or QQQ for strategy 15. 2026 is unseen data. Sharpe over the T-bill rate.</sub>
 
 More ideas from the book are queued, each one with its own episode. This page grows as they go through YGGDRASIL.
 
@@ -42,6 +43,7 @@ More ideas from the book are queued, each one with its own episode. This page gr
 - **[Estrategia 12 · Momentum de un mes entre los sectores del S&P 500](../../strategies/012-sector-momentum)** (capítulo 5): largo en los 3 mejores sectores del último mes y corto en los 3 peores, cada semana. Sharpe −0,67 (sin costes, −0,26) y caída máxima del −66 %. No aceptada.
 - **[Estrategia 13 · Bonos del Tesoro o letras según los tipos forward](../../strategies/013-treasury-timing)** (capítulo 11): bonos a 7-10 años cuando la curva prevé que ganarán a las letras; si no, letras. Sharpe 0,45 frente a 0,30 de tener siempre el bono y caída máxima del −14 % frente al −24 %, pero con solo 15 operaciones. 🟡 Media.
 - **[Estrategia 14 · SPY o letras según la prima de varianza](../../strategies/014-variance-premium-spy)** (capítulo 7): SPY cuando el VIX supera a la volatilidad del último mes; si no, letras. Sharpe 0,52 frente a 0,51 de SPY y caída máxima del −43 % frente al −55 %, pero los mismos meses fuera en fechas al azar dan casi lo mismo. No aceptada.
+- **[Estrategia 15 · Beta baja en el Nasdaq-100](../../strategies/015-low-beta-ndx)** (capítulo 8): cada mes, el 20 % del Nasdaq-100 con la beta más baja frente a QQQ, a peso igual. Sharpe 0,57 frente a 0,71 de QQQ y caída máxima del −45 % frente al −53 %; un 60 % fijo en QQQ, con la misma beta, gana en rentabilidad, volatilidad y caída. No aceptada.
 
 Hay más ideas del libro en cola, cada una con su episodio. Esta página crece a medida que pasan por YGGDRASIL.
 

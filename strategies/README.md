@@ -16,6 +16,7 @@
 | 12 | One-month momentum across S&P 500 sectors | [012-sector-momentum](012-sector-momentum) |
 | 13 | Timing Treasury bonds with forward rates | [013-treasury-timing](013-treasury-timing) |
 | 14 | Timing the S&P 500 with the variance premium | [014-variance-premium-spy](014-variance-premium-spy) |
+| 15 | Buying the low-beta Nasdaq-100 | [015-low-beta-ndx](015-low-beta-ndx) |
 
 **EN** · One folder per audited strategy, passed or not, with its full report. Each card says what the strategy does, which book it comes from and how it scored in the audit (curve, metrics, verdict). The exact rules, the code and the live signals are in **[OMA Capital](https://www.omaquant.com/capital?cupon=OMAQUANT-10)**. With **`OMAQUANT-10`** you get 10% off.
 
