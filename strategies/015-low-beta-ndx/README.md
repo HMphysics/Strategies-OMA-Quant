@@ -35,13 +35,13 @@ It holds about 19 stocks at a time and went through 142 names in 19 years, turni
 
 | | Sharpe | CAGR | Vol | Max DD | Calmar | 2026 |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Low-beta fifth** | **0.57** | **10.2%** | **17.0%** | **−45.0%** | **0.23** | **0.7%** |
-| High-beta fifth (the mirror) | 0.59 | 17.0% | 33.6% | −64.5% | 0.26 | 52.1% |
-| Nasdaq-100, equal weight | 0.57 | 12.4% | 22.3% | −55.2% | 0.23 | 21.4% |
-| 60% QQQ, always (same beta) | 0.71 | 10.5% | 13.4% | −35.2% | 0.30 | 9.3% |
-| QQQ, buy and hold | 0.71 | 15.9% | 22.3% | −53.4% | 0.30 | 12.8% |
+| **Low-beta fifth** | **0.57** | **10.2%** | **17.0%** | **−45.0%** | **0.23** | **0.5%** |
+| High-beta fifth (the mirror) | 0.59 | 17.0% | 33.6% | −64.5% | 0.26 | 51.8% |
+| Nasdaq-100, equal weight | 0.57 | 12.4% | 22.3% | −55.2% | 0.23 | 21.1% |
+| 60% QQQ, always (same beta) | 0.71 | 10.5% | 13.4% | −35.2% | 0.30 | 13.3% |
+| QQQ, buy and hold | 0.71 | 15.9% | 22.3% | −53.4% | 0.30 | 20.3% |
 
-<sub>February 2007 to December 2025, same engine and costs for every line. 2026 is the return from January to 30 October. Calmar = CAGR / |max drawdown|. Sharpe over the T-bill rate.</sub>
+<sub>February 2007 to December 2025, same engine and costs for every line. 2026 is the return from January to 28 September, the last day with prices for single stocks (corrected on 16 December: the first version measured QQQ to 30 October). Calmar = CAGR / |max drawdown|. Sharpe over the T-bill rate.</sub>
 
 ## Is the beta line flat?
 
@@ -85,7 +85,7 @@ YGGDRASIL runs the same 58 checks on every strategy, and every variant we looked
 - **The same beta is cheaper elsewhere.** 60% QQQ and 40% T-bills beats it on every count.
 - **The selection adds nothing.** Alpha of 0.3% a year, and the same baskets at the wrong dates do as well.
 - **Long dry spells.** Its rolling one-year Sharpe fell to −1.6 in October 2008, and from 2023 to 2025 it trailed QQQ by 10 to 44 points a year.
-- **2026 so far.** +0.7% to 30 October, against +12.8% for QQQ.
+- **2026 so far.** +0.5% to 28 September, against +20.3% for QQQ.
 
 ## The verdict
 
