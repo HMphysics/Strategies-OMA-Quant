@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Currency carry with a panic switch · Strategy File 16</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an audit dossier. One narrow reading column, figures break wider, a stamped verdict up top.
+   Single deliberate dark look (OMA navy + gold), every color set explicitly. */
+:root {
+  --ink: #0b1626;        /* page ground, OMA navy */
+  --panel: #101f34;      /* raised surfaces */
+  --line: #22344f;       /* hairlines */
+  --text: #e9edf2;
+  --muted: #93a3b8;
+  --gold: #c9a227;       /* accent: the strategy */
+  --pass: #2fae86;
+  --fail: #e5534b;
+  --mid: #f2c94c;        /* middle-ground verdict */
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--text); font: 400 1rem/1.65 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 3.5rem; }
+.col { max-width: 68ch; }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.02; font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font: 500 0.78rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.stack { display: grid; gap: 1rem; }
+
+/* hero */
+.hero { display: grid; gap: 1.4rem; }
+.hero-top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; justify-content: space-between; }
+.hero-top > div { min-width: 0; flex: 1 1 520px; display: grid; gap: 1rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.stamp { flex: 0 0 auto; border: 2px solid var(--fail); color: var(--fail); padding: 0.7rem 1rem; transform: rotate(-3deg);
+  font: 600 0.8rem/1.35 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+.stamp.mid { border-color: var(--mid); color: var(--mid); }
+.stamp b { display: block; font: 700 1.6rem/1.1 var(--display); letter-spacing: 0.08em; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.fig { background: var(--panel); padding: 1rem 1.1rem; display: grid; gap: 0.2rem; }
+.fig .k { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.fig .v { font: 600 1.9rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.fig .s { font-size: 0.85rem; color: var(--muted); }
+.gold { color: var(--gold); }
+
+/* figures */
+figure { margin: 0; display: grid; gap: 0.6rem; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+figcaption { font-size: 0.88rem; color: var(--muted); max-width: 72ch; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; }
+.two > * { min-width: 0; }
+
+/* table */
+.tablebox { overflow-x: auto; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.6rem 0.8rem; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--panel); }
+tbody tr:last-child td { border-bottom: 0; }
+tr.us td { color: var(--gold); font-weight: 600; }
+td.grp { border-left: 1px solid var(--line); }
+
+/* pros/cons */
+.ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.ledger section { border-top: 3px solid var(--pass); padding-top: 1rem; display: grid; gap: 0.8rem; min-width: 0; }
+.ledger section.bad { border-top-color: var(--fail); }
+.ledger ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.6rem; }
+
+/* engine list */
+.checks { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.8rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.tag { font: 600 0.7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 0.15rem 0.4rem; text-align: center; }
+.tag.f { color: var(--fail); border: 1px solid var(--fail); }
+.tag.p { color: var(--pass); border: 1px solid var(--pass); }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); background: var(--panel); padding: 1.6rem; display: grid; gap: 1rem; }
+.verdict h2 { color: var(--gold); }
+.verdict-head { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
+.verdict-head > .stack { flex: 1 1 420px; min-width: 0; }
+
+/* cta */
+.cta { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.1rem; border: 1px solid var(--gold); color: var(--text); text-decoration: none; font-weight: 600; }
+.btn.primary { background: var(--gold); color: var(--ink); }
+.code { font: 600 1rem var(--mono); color: var(--gold); letter-spacing: 0.06em; }
+.fine { font-size: 0.8rem; color: var(--muted); max-width: 80ch; }
+@media (prefers-reduced-motion: no-preference) { .stamp { transition: transform .3s; } .stamp:hover { transform: rotate(0deg); } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">216 Quant Books · Episode 17 · Book 2 · Strategy 16 of the series</p>
+    <div class="hero-top">
+      <div>
+        <h1>Currency carry with a panic switch</h1>
+        <p class="lede">From section 8.8 of Paul Söderlind's <em>Lecture Notes in Empirical Asset Pricing</em> (2023). The carry trade crashes with stocks when markets get volatile. Does stepping aside when the VIX is high pay?</p>
+      </div>
+    </div>
+    <div class="figures">
+      <div class="fig"><span class="k">Sharpe</span><span class="v">0.19</span><span class="s">always on 0.25 · Aussie dollar 0.14</span></div>
+      <div class="fig"><span class="k">CAGR</span><span class="v">2.3%</span><span class="s">always on 3.0% · T-bills 1.6%</span></div>
+      <div class="fig"><span class="k">Max drawdown</span><span class="v gold">−10.4%</span><span class="s">always on −21.3%</span></div>
+      <div class="fig"><span class="k">Months switched off</span><span class="v">20%</span><span class="s">58 of 283, monthly decision</span></div>
+    </div>
+    <p class="fine">Sample June 2002 to 31 December 2025, six currencies against the US dollar, long the 2 highest-rate and short the 2 lowest-rate, monthly rebalance, 10 bp per side. Same engine and costs for every line.</p>
+  </header>
+
+  <section class="stack">
+    <p class="eyebrow">How it plays</p>
+    <h2>Two Pacific dollars against the franc</h2>
+    <div class="col stack">
+      <p>At the end of every month, the strategy ranks the Australian and New Zealand dollars, the pound, the euro, the yen and the Swiss franc by their 3-month interest-rate gap with the dollar, using the previous month's rates. <strong>It goes long the two highest and short the two lowest, 25% each, unless the VIX closed the month above its 80th percentile since 1990: then everything goes to cash for the next month.</strong></p>
+      <p>The pairs barely change: long the New Zealand dollar in 95% of the months it traded and the Australian dollar in 85%, short the Swiss franc in all of them. The switch sat out most of late 2008 and 2009, nine months of 2020 and much of 2022.</p>
+    </div>
+    <figure>
+      <img src="img/01_curvas.png" alt="Growth of one dollar in the carry with the VIX switch, the carry always on and T-bills, with the months switched off shaded" width="1200" height="675" loading="lazy">
+      <figcaption>Growth of 1. Shaded: months switched off. 2026 played no part in designing anything.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">The record</p>
+    <h2>Half the fall, less of the gain</h2>
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr><th scope="col">Portfolio</th><th scope="col">Sharpe</th><th scope="col">CAGR</th><th scope="col">Vol</th><th scope="col">Max DD</th><th scope="col">Calmar</th><th scope="col" class="grp">2026</th></tr>
+        </thead>
+        <tbody>
+          <tr class="us"><td>Carry with the VIX switch</td><td>0.19</td><td>2.3%</td><td>4.3%</td><td>−10.4%</td><td>0.23</td><td class="grp">5.3%</td></tr>
+          <tr><td>Carry, always on</td><td>0.25</td><td>3.0%</td><td>5.8%</td><td>−21.3%</td><td>0.14</td><td class="grp">6.6%</td></tr>
+          <tr><td>Switch on SPY's own volatility</td><td>0.17</td><td>2.3%</td><td>4.4%</td><td>−14.4%</td><td>0.16</td><td class="grp">6.6%</td></tr>
+          <tr><td>Long Aussie dollar only</td><td>0.14</td><td>2.6%</td><td>12.3%</td><td>−40.6%</td><td>0.06</td><td class="grp">6.0%</td></tr>
+          <tr><td>T-bills only</td><td>–</td><td>1.6%</td><td>0.1%</td><td>0.0%</td><td>–</td><td class="grp">3.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">2002–2025 sample unless marked. Calmar = CAGR / |max drawdown|. 2026 is the return from January to 23 October, the last day with all six exchange rates.</p>
+    <figure>
+      <img src="img/02_regimen.png" alt="Bar charts of the carry's correlation with the S&amp;P 500, volatility and return above T-bills in calm and stressed months" width="1200" height="675" loading="lazy">
+      <figcaption>The book is right about the risk: in stressed months the correlation with the S&amp;P 500 goes from 0.43 to 0.71. But those months also paid more, 2.9% a year above T-bills against 1.0%.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">Where it helps and where it hurts</p>
+    <h2>It dodges the crash and misses the rebound</h2>
+    <div class="col stack">
+      <p>In 2008 it lost 5.7% above T-bills against 17.4% for the always-on carry. In 2009 the carry rebounded 14.1% above T-bills; the switch was out 11 of the 12 months and made 2.7%.</p>
+      <p>It beat the always-on carry in 2 of 24 years, 2008 and 2022, lost in 11 and matched it in the rest. Its own worst fall came in a calm stretch, April 2013 to August 2015, with the switch on.</p>
+    </div>
+    <figure>
+      <img src="img/03_caidas.png" alt="Drawdown chart of the carry always on and the carry with the VIX switch" width="1200" height="675" loading="lazy">
+      <figcaption>Fall from the previous high. −10% at worst with the switch, −21% without it.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/04_anios.png" alt="Bar chart of the yearly return above T-bills of the carry always on and with the switch, 2002 to 2026" width="1200" height="675" loading="lazy">
+      <figcaption>Return above T-bills by calendar year. 2002 from June; 2026 to 23 October.</figcaption>
+    </figure>
+    <div class="col stack">
+      <p>Underneath, the carry itself stopped paying. From 2005 to 2008 the two long currencies paid about 6 points more than the two short ones; from 2009 to 2022, between 1 and 3.7 points. <strong>With so little interest to collect, there was little left to protect.</strong></p>
+      <p>Other switches don't help: SPY's own volatility gives 0.17, a gradual switch 0.20, and across nine thresholds and sizes the best is the one that switches off least. Move the same months off to random dates and the typical version has a Sharpe of 0.19: <strong>about half do at least as well as the rule.</strong></p>
+    </div>
+    <figure>
+      <img src="img/05_comparacion.png" alt="Bar chart of the Sharpe ratio of the VIX switch, the carry always on, two other switches, random dates and the Australian dollar alone" width="1200" height="675" loading="lazy">
+      <figcaption>No switch beats leaving it on.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">What the engine checked</p>
+    <h2>58 checks, frozen before the run</h2>
+    <div class="col stack">
+      <p>YGGDRASIL runs the same 58 checks on every strategy, and every variant we looked at counts against it: 17 attempts here.</p>
+    </div>
+    <div class="two">
+      <figure>
+        <img src="img/06_motor.png" alt="Bar chart of passed and failed checks per audit block" width="1200" height="675" loading="lazy">
+        <figcaption>Safe and steady, but there is almost no edge to protect.</figcaption>
+      </figure>
+      <ul class="checks">
+        <li><span class="tag p">pass</span><span><strong>Small falls.</strong> Worst month −3.5%, worst quarter −5.0%, worst fall −10%.</span></li>
+        <li><span class="tag p">pass</span><span><strong>Independent of stocks.</strong> Correlation with the S&amp;P 500 of 0.19, beta 0.04.</span></li>
+        <li><span class="tag p">pass</span><span><strong>No lucky setting.</strong> The chosen threshold sits between its neighbours.</span></li>
+        <li><span class="tag f">fail</span><span><strong>Too thin.</strong> Sharpe 0.19; the 95% range runs from −0.16 to 0.55.</span></li>
+        <li><span class="tag f">fail</span><span><strong>The timing adds nothing.</strong> Left on, 0.25; the same months off at random dates, 0.19.</span></li>
+        <li><span class="tag f">fail</span><span><strong>A few trades carry it.</strong> Without its 5 best trades, −0.16. At five times the costs, 0.05.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ledger" aria-label="Strengths and weaknesses">
+    <section>
+      <h3>What it does well</h3>
+      <ul>
+        <li>Half the worst fall of the always-on carry: −10% against −21%.</li>
+        <li>It took much less of 2008.</li>
+        <li>Almost no link to the stock market over the whole sample.</li>
+        <li>Clean data and code, small monthly and quarterly losses.</li>
+      </ul>
+    </section>
+    <section class="bad">
+      <h3>Where it falls short</h3>
+      <ul>
+        <li>A lower Sharpe than the same carry without the switch.</li>
+        <li>It misses the rebounds that follow each panic.</li>
+        <li>Its timing can't be told apart from random dates.</li>
+        <li>Since 2009 the carry it trades has paid little over T-bills.</li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="verdict">
+    <div class="verdict-head">
+      <div class="stack">
+        <p class="eyebrow">The verdict</p>
+        <h2>Not accepted by YGGDRASIL.</h2>
+      </div>
+      <div class="stamp" aria-label="Verdict: not accepted by YGGDRASIL">Audited by YGGDRASIL<b>Not accepted</b>strategy 16 · 58 checks</div>
+    </div>
+    <p>The book's observation holds: in stressed markets the currency carry moves with stocks and swings much harder. But stepping aside doesn't pay, because the same stressed months hold the sharpest rebounds, and the switch's timing can't be told apart from luck.</p>
+    <p>Underneath, the carry among the six major currencies has paid little since 2008. A switch can make a strategy safer. It can't make it pay.</p>
+  </section>
+
+  <footer class="cta">
+    <p class="eyebrow">Follow the series</p>
+    <h2>215 books to go</h2>
+    <p class="col">Every strategy we audit gets a file like this one, passed or not. The full report, with every test the engine ran, is in <a href="https://www.omaquant.com/research?cupon=OMAQUANT-10">OMA Research</a>. Star the repo to follow along, and share it for <strong>10% off any OMA Quant product</strong> with the code <span class="code">OMAQUANT-10</span>.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/HMphysics/Strategies-OMA-Quant">⭐ Star the repo</a>
+      <a class="btn" href="https://www.omaquant.com/pricing?cupon=OMAQUANT-10">OMA Quant · 10% off</a>
+      <a class="btn" href="https://hmaquant.substack.com/p/216-quant-books-episode-17-currency">Episode 17 on Substack</a>
+      <a class="btn" href="https://x.com/_HMPhysics_">Follow @_HMPhysics_</a>
+    </div>
+    <p class="fine">Book: Paul Söderlind, <em>Lecture Notes in Empirical Asset Pricing (PhD)</em>, University of St. Gallen, 2023, free to read on <a href="https://sites.google.com/site/paulsoderlindecon/home/courses">the author's website</a>; regime models and the logistic transition are in section 8.8, and the paper behind the idea is Christiansen, Ranaldo and Söderlind (2011), "The Time-Varying Systematic Risk of Carry Trade Strategies", <em>Journal of Financial and Quantitative Analysis</em>. Data: Federal Reserve exchange rates and OECD 3-month interbank rates from FRED, and the 3-month T-bill for the dollar; interbank rates approximate what a forward contract would pay. The book belongs to its author. This is educational content, not financial advice. Backtests, however rigorous, do not guarantee future returns.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
