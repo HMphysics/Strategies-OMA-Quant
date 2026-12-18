@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Four stock signals, averaged · Strategy File 17</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an audit dossier. One narrow reading column, figures break wider, a stamped verdict up top.
+   Single deliberate dark look (OMA navy + gold), every color set explicitly. */
+:root {
+  --ink: #0b1626;        /* page ground, OMA navy */
+  --panel: #101f34;      /* raised surfaces */
+  --line: #22344f;       /* hairlines */
+  --text: #e9edf2;
+  --muted: #93a3b8;
+  --gold: #c9a227;       /* accent: the strategy */
+  --pass: #2fae86;
+  --fail: #e5534b;
+  --mid: #f2c94c;        /* middle-ground verdict */
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--text); font: 400 1rem/1.65 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 3.5rem; }
+.col { max-width: 68ch; }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.02; font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font: 500 0.78rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.stack { display: grid; gap: 1rem; }
+
+/* hero */
+.hero { display: grid; gap: 1.4rem; }
+.hero-top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; justify-content: space-between; }
+.hero-top > div { min-width: 0; flex: 1 1 520px; display: grid; gap: 1rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.stamp { flex: 0 0 auto; border: 2px solid var(--fail); color: var(--fail); padding: 0.7rem 1rem; transform: rotate(-3deg);
+  font: 600 0.8rem/1.35 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+.stamp.mid { border-color: var(--mid); color: var(--mid); }
+.stamp b { display: block; font: 700 1.6rem/1.1 var(--display); letter-spacing: 0.08em; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.fig { background: var(--panel); padding: 1rem 1.1rem; display: grid; gap: 0.2rem; }
+.fig .k { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.fig .v { font: 600 1.9rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.fig .s { font-size: 0.85rem; color: var(--muted); }
+.gold { color: var(--gold); }
+
+/* figures */
+figure { margin: 0; display: grid; gap: 0.6rem; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+figcaption { font-size: 0.88rem; color: var(--muted); max-width: 72ch; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; }
+.two > * { min-width: 0; }
+
+/* table */
+.tablebox { overflow-x: auto; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.6rem 0.8rem; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--panel); }
+tbody tr:last-child td { border-bottom: 0; }
+tr.us td { color: var(--gold); font-weight: 600; }
+td.grp { border-left: 1px solid var(--line); }
+
+/* pros/cons */
+.ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.ledger section { border-top: 3px solid var(--pass); padding-top: 1rem; display: grid; gap: 0.8rem; min-width: 0; }
+.ledger section.bad { border-top-color: var(--fail); }
+.ledger ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.6rem; }
+
+/* engine list */
+.checks { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.8rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.tag { font: 600 0.7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 0.15rem 0.4rem; text-align: center; }
+.tag.f { color: var(--fail); border: 1px solid var(--fail); }
+.tag.p { color: var(--pass); border: 1px solid var(--pass); }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); background: var(--panel); padding: 1.6rem; display: grid; gap: 1rem; }
+.verdict h2 { color: var(--gold); }
+.verdict-head { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
+.verdict-head > .stack { flex: 1 1 420px; min-width: 0; }
+
+/* cta */
+.cta { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.1rem; border: 1px solid var(--gold); color: var(--text); text-decoration: none; font-weight: 600; }
+.btn.primary { background: var(--gold); color: var(--ink); }
+.code { font: 600 1rem var(--mono); color: var(--gold); letter-spacing: 0.06em; }
+.fine { font-size: 0.8rem; color: var(--muted); max-width: 80ch; }
+@media (prefers-reduced-motion: no-preference) { .stamp { transition: transform .3s; } .stamp:hover { transform: rotate(0deg); } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">216 Quant Books · Episode 18 · Book 2 · Strategy 17 of the series</p>
+    <div class="hero-top">
+      <div>
+        <h1>Four stock signals, averaged</h1>
+        <p class="lede">From sections 8.9 and 5.7 of Paul Söderlind's <em>Lecture Notes in Empirical Asset Pricing</em> (2023). Fama-MacBeth measures what each characteristic pays, and averaging forecasts is hard to beat. Do they pick stocks together?</p>
+      </div>
+    </div>
+    <div class="figures">
+      <div class="fig"><span class="k">Sharpe</span><span class="v">0.71</span><span class="s">equal weight 0.73 · QQQ 0.89</span></div>
+      <div class="fig"><span class="k">CAGR</span><span class="v">18.9%</span><span class="s">equal weight 14.9% · QQQ 19.2%</span></div>
+      <div class="fig"><span class="k">Max drawdown</span><span class="v gold">−45.3%</span><span class="s">equal weight −32.2% · QQQ −35.1%</span></div>
+      <div class="fig"><span class="k">Beta to QQQ</span><span class="v">1.21</span><span class="s">correlation 0.90</span></div>
+    </div>
+    <p class="fine">Sample February 2010 to 31 December 2025, Nasdaq-100 as it was each year, best 20% by forecast at equal weight, monthly rebalance, 10 bp per side. Same engine and costs for every line.</p>
+  </header>
+
+  <section class="stack">
+    <p class="eyebrow">How it plays</p>
+    <h2>Four characteristics in, fast stocks out</h2>
+    <div class="col stack">
+      <p>At the end of every month, the strategy scores each Nasdaq-100 member on momentum, last month's return, beta and volatility. <strong>Each score is multiplied by what that characteristic has paid on average over the last 60 months, the four forecasts are averaged, and the best 20% of stocks are held at equal weight for a month.</strong></p>
+      <p>It holds about 19 stocks, mostly chips: NVIDIA 72% of the time, Micron and KLA 51%, Lam Research 48%. The average pick sits 0.9 standard deviations above the index in beta and in volatility.</p>
+    </div>
+    <figure>
+      <img src="img/01_curvas.png" alt="Growth of one dollar in the four-signal basket, the equal-weight Nasdaq-100 and QQQ, 2010 to 2026" width="1200" height="675" loading="lazy">
+      <figcaption>Growth of 1, log scale. 2026 played no part in designing anything.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">The record</p>
+    <h2>The index's return, with deeper falls</h2>
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr><th scope="col">Portfolio</th><th scope="col">Sharpe</th><th scope="col">CAGR</th><th scope="col">Vol</th><th scope="col">Max DD</th><th scope="col">Calmar</th><th scope="col" class="grp">2026</th></tr>
+        </thead>
+        <tbody>
+          <tr class="us"><td>Four signals, averaged</td><td>0.71</td><td>18.9%</td><td>27.9%</td><td>−45.3%</td><td>0.42</td><td class="grp">58.9%</td></tr>
+          <tr><td>Beta only</td><td>0.68</td><td>19.1%</td><td>30.3%</td><td>−52.9%</td><td>0.36</td><td class="grp">51.8%</td></tr>
+          <tr><td>Momentum only</td><td>0.60</td><td>13.8%</td><td>24.2%</td><td>−36.0%</td><td>0.38</td><td class="grp">41.1%</td></tr>
+          <tr><td>Volatility only</td><td>0.56</td><td>12.8%</td><td>24.4%</td><td>−41.9%</td><td>0.31</td><td class="grp">31.0%</td></tr>
+          <tr><td>Last month only</td><td>0.51</td><td>11.2%</td><td>23.6%</td><td>−42.4%</td><td>0.26</td><td class="grp">30.1%</td></tr>
+          <tr><td>Nasdaq-100, equal weight</td><td>0.73</td><td>14.9%</td><td>19.9%</td><td>−32.2%</td><td>0.46</td><td class="grp">21.1%</td></tr>
+          <tr><td>QQQ buy and hold</td><td>0.89</td><td>19.2%</td><td>20.6%</td><td>−35.1%</td><td>0.55</td><td class="grp">20.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">2010–2025 sample unless marked. Calmar = CAGR / |max drawdown|. 2026 is the return from January to 28 September, the last day with prices for single stocks.</p>
+    <figure>
+      <img src="img/02_primas.png" alt="Line chart of the 60-month average Fama-MacBeth premium of momentum, last month, beta and volatility, 2010 to 2026" width="1200" height="675" loading="lazy">
+      <figcaption>Over 2007–2025 beta paid 3.4% a year per standard deviation (t 1.9), momentum 2.0% (1.3), volatility 1.9% (1.2), last month −0.2% (−0.2). None is clear, and none holds still.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">Where it helps and where it hurts</p>
+    <h2>Very good years, paid for in the bad ones</h2>
+    <div class="col stack">
+      <p>It made 46% in 2013 against 37% for QQQ, 40% against 33% in 2017 and 38% against 21% in 2025. But it lost 15% in 2011 while QQQ made 3.5%, 36% in 2022 against 33%, and in 2023, when the index bounced 55%, it made 32%. It beat QQQ in 7 of 15 full years.</p>
+    </div>
+    <figure>
+      <img src="img/04_anios.png" alt="Bar chart of the yearly return of the four-signal basket and QQQ, 2010 to 2026" width="1200" height="675" loading="lazy">
+      <figcaption>Return by calendar year. 2010 from February; 2026 to 28 September.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/03_caidas.png" alt="Drawdown chart of the four-signal basket and QQQ" width="1200" height="675" loading="lazy">
+      <figcaption>Fall from the previous high. −45% at worst, against −35% for QQQ.</figcaption>
+    </figure>
+    <div class="col stack">
+      <p>Averaging works: the four forecasts together beat each one alone. Beating the index doesn't: equal weight gives 0.73 and QQQ 0.89. Once you account for the basket's beta, the selection adds −2.4% a year, statistically zero. Move the same baskets to random dates and the typical version has a Sharpe of 0.87: <strong>72% do at least as well as the rule.</strong></p>
+    </div>
+    <figure>
+      <img src="img/05_comparacion.png" alt="Bar chart of the Sharpe ratio of the four signals averaged, each signal alone, random dates, the equal-weight index and QQQ" width="1200" height="675" loading="lazy">
+      <figcaption>The average beats its parts, not the index.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">What the engine checked</p>
+    <h2>58 checks, frozen before the run</h2>
+    <div class="col stack">
+      <p>YGGDRASIL runs the same 58 checks on every strategy, and every variant we looked at counts against it: 20 attempts here.</p>
+    </div>
+    <div class="two">
+      <figure>
+        <img src="img/06_motor.png" alt="Bar chart of passed and failed checks per audit block" width="1200" height="675" loading="lazy">
+        <figcaption>Robust and no fluke, but nothing the index doesn't give.</figcaption>
+      </figure>
+      <ul class="checks">
+        <li><span class="tag p">pass</span><span><strong>Not a lucky draw.</strong> A positive Sharpe survives after counting the 20 attempts.</span></li>
+        <li><span class="tag p">pass</span><span><strong>Robust to its settings.</strong> From the best 10% to the best 50%, 0.63 to 0.71.</span></li>
+        <li><span class="tag p">pass</span><span><strong>Survives costs and delays.</strong> 0.61 at five times the costs, 0.70 a day late.</span></li>
+        <li><span class="tag f">fail</span><span><strong>It loses to QQQ.</strong> Same return, a third more volatility, ten points more of worst fall.</span></li>
+        <li><span class="tag f">fail</span><span><strong>The selection adds nothing.</strong> No alpha once you account for beta; random dates do as well.</span></li>
+        <li><span class="tag f">fail</span><span><strong>It's the index in disguise.</strong> Correlation of 0.90 with QQQ.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ledger" aria-label="Strengths and weaknesses">
+    <section>
+      <h3>What it does well</h3>
+      <ul>
+        <li>The average of four forecasts beats each one alone.</li>
+        <li>It matched QQQ's return with a fixed, simple rule.</li>
+        <li>No dependence on a few trades, one year or one stock.</li>
+        <li>Clean data and code, and it survives costs and delays.</li>
+      </ul>
+    </section>
+    <section class="bad">
+      <h3>Where it falls short</h3>
+      <ul>
+        <li>A lower Sharpe than QQQ and than plain equal weight.</li>
+        <li>A worst fall of −45%, and four more of over 30%.</li>
+        <li>None of the four premia is clear on its own.</li>
+        <li>It mostly buys the stocks that move more.</li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="verdict">
+    <div class="verdict-head">
+      <div class="stack">
+        <p class="eyebrow">The verdict</p>
+        <h2>A middle-ground strategy.</h2>
+      </div>
+      <div class="stamp mid" aria-label="Verdict: middle ground, below the YGGDRASIL bar">Audited by YGGDRASIL<b>Middle ground</b>below the bar · strategy 17</div>
+    </div>
+    <p>Both lessons in the book hold: Fama-MacBeth tells you honestly what each characteristic has paid, and averaging forecasts beats picking one. The rule is simple, it isn't a fluke and over 16 years it has kept pace with QQQ.</p>
+    <p>It doesn't clear YGGDRASIL's bar and it doesn't convince us, but it isn't a bad strategy either. The average of four weak signals is still a weak signal, and here it mostly says "buy the stocks that move more". That earns what the index earns, with deeper falls.</p>
+  </section>
+
+  <footer class="cta">
+    <p class="eyebrow">Follow the series</p>
+    <h2>215 books to go</h2>
+    <p class="col">Every strategy we audit gets a file like this one, passed or not. The full report, with every test the engine ran, is in <a href="https://www.omaquant.com/research?cupon=OMAQUANT-10">OMA Research</a>. Star the repo to follow along, and share it for <strong>10% off any OMA Quant product</strong> with the code <span class="code">OMAQUANT-10</span>.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/HMphysics/Strategies-OMA-Quant">⭐ Star the repo</a>
+      <a class="btn" href="https://www.omaquant.com/pricing?cupon=OMAQUANT-10">OMA Quant · 10% off</a>
+      <a class="btn" href="https://hmaquant.substack.com/p/216-quant-books-episode-18-four">Episode 18 on Substack</a>
+      <a class="btn" href="https://x.com/_HMPhysics_">Follow @_HMPhysics_</a>
+    </div>
+    <p class="fine">Book: Paul Söderlind, <em>Lecture Notes in Empirical Asset Pricing (PhD)</em>, University of St. Gallen, 2023, free to read on <a href="https://sites.google.com/site/paulsoderlindecon/home/courses">the author's website</a>; Fama-MacBeth regressions are in sections 8.9 and 10.8, choosing and averaging forecasts in 5.5 to 5.7. Original paper: Fama and MacBeth (1973), "Risk, Return, and Equilibrium: Empirical Tests", <em>Journal of Political Economy</em>. Index membership by year: survivorship bias is reduced but not fully removed, and stocks that left the index are adjusted for splits but not for dividends. The book belongs to its author. This is educational content, not financial advice. Backtests, however rigorous, do not guarantee future returns.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

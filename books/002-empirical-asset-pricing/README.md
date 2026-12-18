@@ -4,7 +4,7 @@
 
 **216 Quant Books · From episode 12** · Book 2 of 216 · Paul Söderlind, *Lecture Notes in Empirical Asset Pricing (PhD)* (University of St. Gallen, 2023)
 
-**[📖 Episode 12 on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility)** · **[📖 Episode 13](https://hmaquant.substack.com/p/216-quant-books-episode-13-sector)** · **[📖 Episode 14](https://hmaquant.substack.com/p/216-quant-books-episode-14-timing)** · **[📖 Episode 15](https://hmaquant.substack.com/p/216-quant-books-episode-15-variance)** · **[📖 Episode 16](https://hmaquant.substack.com/p/216-quant-books-episode-16-low-beta)** · **[📖 Episode 17](https://hmaquant.substack.com/p/216-quant-books-episode-17-currency)** · **[📚 The book, free on the author's website](https://sites.google.com/site/paulsoderlindecon/home/courses)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
+**[📖 Episode 12 on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility)** · **[📖 Episode 13](https://hmaquant.substack.com/p/216-quant-books-episode-13-sector)** · **[📖 Episode 14](https://hmaquant.substack.com/p/216-quant-books-episode-14-timing)** · **[📖 Episode 15](https://hmaquant.substack.com/p/216-quant-books-episode-15-variance)** · **[📖 Episode 16](https://hmaquant.substack.com/p/216-quant-books-episode-16-low-beta)** · **[📖 Episode 17](https://hmaquant.substack.com/p/216-quant-books-episode-17-currency)** · **[📖 Episode 18](https://hmaquant.substack.com/p/216-quant-books-episode-18-four)** · **[📚 The book, free on the author's website](https://sites.google.com/site/paulsoderlindecon/home/courses)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
 
 </div>
 
@@ -26,10 +26,11 @@ Most chapters teach how to *test* an idea, not how to trade it, and the author i
 | 14 | Timing the S&P 500 with the variance premium | 7 | 1993-2025 | 0.52 | 0.51 (SPY) | −42.9% | −55.2% | 0.85 | Not accepted | [open](../../strategies/014-variance-premium-spy) |
 | 15 | Buying the low-beta Nasdaq-100 | 8 | 2007-2025 | 0.57 | 0.71 (QQQ) | −45.0% | −53.4% | −0.12 | Not accepted | [open](../../strategies/015-low-beta-ndx) |
 | 16 | Currency carry with a panic switch | 8 | 2002-2025 | 0.19 | 0.25 (carry always on) | −10.4% | −21.3% | 1.10 | Not accepted | [open](../../strategies/016-fx-carry-vix-switch) |
+| 17 | Four stock signals, averaged (Fama-MacBeth) | 5, 8, 10 | 2010-2025 | 0.71 | 0.89 (QQQ) | −45.3% | −35.1% | 1.62 | 🟡 Middle ground | [open](../../strategies/017-fama-macbeth-ndx) |
 
-<sub>10 bp per side. Index: buying SPY over the same years, or IEF (7- to 10-year Treasuries) for strategy 13, or QQQ for strategy 15, or the same carry always on for strategy 16. 2026 is unseen data. Sharpe over the T-bill rate.</sub>
+<sub>10 bp per side. Index: buying SPY over the same years, or IEF (7- to 10-year Treasuries) for strategy 13, or QQQ for strategies 15 and 17, or the same carry always on for strategy 16. 2026 is unseen data. Sharpe over the T-bill rate.</sub>
 
-More ideas from the book are queued, each one with its own episode. This page grows as they go through YGGDRASIL.
+With strategy 17 every idea from the book that could be turned into a strategy has been through YGGDRASIL: seven tested, three in the middle ground, none accepted.
 
 ---
 
@@ -46,8 +47,9 @@ More ideas from the book are queued, each one with its own episode. This page gr
 - **[Estrategia 14 · SPY o letras según la prima de varianza](../../strategies/014-variance-premium-spy)** (capítulo 7): SPY cuando el VIX supera a la volatilidad del último mes; si no, letras. Sharpe 0,52 frente a 0,51 de SPY y caída máxima del −43 % frente al −55 %, pero los mismos meses fuera en fechas al azar dan casi lo mismo. No aceptada.
 - **[Estrategia 15 · Beta baja en el Nasdaq-100](../../strategies/015-low-beta-ndx)** (capítulo 8): cada mes, el 20 % del Nasdaq-100 con la beta más baja frente a QQQ, a peso igual. Sharpe 0,57 frente a 0,71 de QQQ y caída máxima del −45 % frente al −53 %; un 60 % fijo en QQQ, con la misma beta, gana en rentabilidad, volatilidad y caída. No aceptada.
 - **[Estrategia 16 · Carry de divisas con interruptor de pánico](../../strategies/016-fx-carry-vix-switch)** (capítulo 8): largo en las dos divisas de tipo más alto y corto en las dos de tipo más bajo frente al dólar, y todo a liquidez el mes siguiente si el VIX cierra el mes por encima de su percentil 80. Sharpe 0,19 frente a 0,25 del carry siempre encendido y caída máxima del −10 % frente al −21 %, pero se pierde los rebotes. No aceptada.
+- **[Estrategia 17 · Cuatro señales de acciones, promediadas](../../strategies/017-fama-macbeth-ndx)** (capítulos 5, 8 y 10): cada mes, momentum, último mes, beta y volatilidad puntúan a las acciones del Nasdaq-100 según lo que ha pagado cada una (Fama-MacBeth), y se compra el 20 % con mejor media. Sharpe 0,71 frente a 0,89 de QQQ y caída máxima del −45 % frente al −35 %; gana a cada señal sola, no al índice. 🟡 Media.
 
-Hay más ideas del libro en cola, cada una con su episodio. Esta página crece a medida que pasan por YGGDRASIL.
+Con la 17, todas las ideas del libro que se podían convertir en estrategia han pasado por YGGDRASIL: siete probadas, tres medias y ninguna aceptada.
 
 ---
 
