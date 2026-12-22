@@ -4,7 +4,7 @@
 
 **216 Quant Books · Episode 20** · Book 3 · Frey, Scheuch, Voigt and Weiss, *Tidy Finance with Python* (2024)
 
-**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-20-the)** · **[🧵 Thread on X](https://x.com/_HMPhysics_)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
+**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-20-the)** · **[🧵 Thread on X](https://x.com/_HMPhysics_/status/2135330304416219550)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
 
 </div>
 
