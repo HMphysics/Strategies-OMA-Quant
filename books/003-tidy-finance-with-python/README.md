@@ -21,8 +21,9 @@ Two things make it different from the first two books on the shelf. It has a who
 | # | Strategy | Chapter | Years | Sharpe | Index Sharpe | Max DD | Index DD | 2026 Sharpe | Verdict | File |
 |:-:|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 18 | Mean-variance with a turnover penalty, nine sectors | Constrained Optimization and Backtesting | 2009-2025 | 0.74 | 0.78 (SPY) | −34.5% | −33.7% | 1.29 | Not accepted | [open](../../strategies/018-mean-variance-turnover-penalty) |
+| 19 | Parametric portfolio policy on the Nasdaq-100 | Parametric Portfolio Policies | 2010-2025 | 0.78 | 0.89 (QQQ) | −38.1% | −35.1% | 1.58 | Not accepted | [open](../../strategies/019-parametric-portfolio-policy) |
 
-<sub>10 bp per side. Index: buying SPY over the same years. 2026 is unseen data. Sharpe over the T-bill rate.</sub>
+<sub>10 bp per side. Index: buying SPY or QQQ (as marked) over the same years. 2026 is unseen data. Sharpe over the T-bill rate.</sub>
 
 More ideas from the book are queued, each one with its own episode. This page grows as they go through YGGDRASIL.
 
@@ -36,6 +37,7 @@ More ideas from the book are queued, each one with its own episode. This page gr
 
 **Estrategias del libro hasta ahora.**
 - **[Estrategia 18 · Media-varianza con penalización de rotación en los nueve sectores](../../strategies/018-mean-variance-turnover-penalty)**: en 17 años no cambió la cartera ni una vez; es el 1/N comprado en 2009. Sharpe 0,74 frente a 0,78 del SPY. No aceptada.
+- **[Estrategia 19 · Política paramétrica de cartera en el Nasdaq-100](../../strategies/019-parametric-portfolio-policy)**: cada mes reparte el Nasdaq-100 a partes iguales y lo inclina hacia el momentum y el tamaño con el θ que mejor habría funcionado hasta entonces. Siempre quiso momentum; con el tamaño cambió de bando en 2015. Sharpe 0,78 frente a 0,89 del QQQ. No aceptada.
 
 Hay más ideas del libro en cola, cada una con su episodio. Esta página crece a medida que pasan por YGGDRASIL.
 

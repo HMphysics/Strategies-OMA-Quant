@@ -75,6 +75,7 @@ Passed or not, each one gets a full file: the idea, how it plays, the record, wh
 | 16 | Currency carry with a panic switch | Söderlind, *Empirical Asset Pricing* (2023) | Not accepted | [open](strategies/016-fx-carry-vix-switch) |
 | 17 | Four stock signals, averaged (Fama-MacBeth) | Söderlind, *Empirical Asset Pricing* (2023) | 🟡 Middle ground | [open](strategies/017-fama-macbeth-ndx) |
 | 18 | Mean-variance with a turnover penalty, nine sectors | Frey et al., *Tidy Finance with Python* (2024) | Not accepted | [open](strategies/018-mean-variance-turnover-penalty) |
+| 19 | Parametric portfolio policy on the Nasdaq-100 | Frey et al., *Tidy Finance with Python* (2024) | Not accepted | [open](strategies/019-parametric-portfolio-policy) |
 
 ### 📖 Series progress
 
@@ -82,7 +83,7 @@ Passed or not, each one gets a full file: the idea, how it plays, the record, wh
 |:-:|---|:-:|:-:|:-:|
 | 1 · *Portfolio Optimization: Theory and Application* | Daniel P. Palomar | 10 · [closed](books/001-portfolio-optimization) | **1** | [0](https://hmaquant.substack.com/p/216-quant-books-episode-0-reading) · [1](https://hmaquant.substack.com/p/216-quant-books-episode-1-risk-parity) · [2](https://hmaquant.substack.com/p/216-quant-books-episode-2-pairs-trading) · [3](https://hmaquant.substack.com/p/216-quant-books-episode-3-momentum) · [4](https://hmaquant.substack.com/p/216-quant-books-episode-4-risk-parity) · [5](https://hmaquant.substack.com/p/216-quant-books-episode-5-the-pairs) · [6](https://hmaquant.substack.com/p/216-quant-books-episode-6-minimum) · [7](https://hmaquant.substack.com/p/216-quant-books-episode-7-pairs-trading) · [8](https://hmaquant.substack.com/p/216-quant-books-episode-8-the-enhanced) · [9](https://hmaquant.substack.com/p/216-quant-books-episode-9-closing) · [10](https://hmaquant.substack.com/p/216-quant-books-episode-10-risk-parity) · [11](https://hmaquant.substack.com/p/216-quant-books-episode-11-the-first) |
 | 2 · *Lecture Notes in Empirical Asset Pricing* | Paul Söderlind | 7 · [closed](books/002-empirical-asset-pricing) | 0 | [12](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility) · [13](https://hmaquant.substack.com/p/216-quant-books-episode-13-sector) · [14](https://hmaquant.substack.com/p/216-quant-books-episode-14-timing) · [15](https://hmaquant.substack.com/p/216-quant-books-episode-15-variance) · [16](https://hmaquant.substack.com/p/216-quant-books-episode-16-low-beta) · [17](https://hmaquant.substack.com/p/216-quant-books-episode-17-currency) · [18](https://hmaquant.substack.com/p/216-quant-books-episode-18-four) · [19](https://hmaquant.substack.com/p/216-quant-books-episode-19-closing) |
-| 3 · *Tidy Finance with Python* | Frey, Scheuch, Voigt and Weiss | 1 · [in progress](books/003-tidy-finance-with-python) | 0 | [20](https://hmaquant.substack.com/p/216-quant-books-episode-20-the) |
+| 3 · *Tidy Finance with Python* | Frey, Scheuch, Voigt and Weiss | 2 · [in progress](books/003-tidy-finance-with-python) | 0 | [20](https://hmaquant.substack.com/p/216-quant-books-episode-20-the) · [21](https://hmaquant.substack.com/p/216-quant-books-episode-21-the) |
 
 <sub>Reading order: first the books that propose strategies directly, then the techniques, and the foundations last.</sub>
 
@@ -176,6 +177,7 @@ Pasen o no, cada una tiene su ficha completa: la idea, cómo juega, los resultad
 | 16 | Carry de divisas con interruptor de pánico | Söderlind, *Empirical Asset Pricing* (2023) | No aceptada | [abrir](strategies/016-fx-carry-vix-switch) |
 | 17 | Cuatro señales de acciones, promediadas (Fama-MacBeth) | Söderlind, *Empirical Asset Pricing* (2023) | 🟡 Media | [abrir](strategies/017-fama-macbeth-ndx) |
 | 18 | Media-varianza con penalización de rotación en los nueve sectores | Frey et al., *Tidy Finance with Python* (2024) | No aceptada | [abrir](strategies/018-mean-variance-turnover-penalty) |
+| 19 | Política paramétrica de cartera en el Nasdaq-100 | Frey et al., *Tidy Finance with Python* (2024) | No aceptada | [abrir](strategies/019-parametric-portfolio-policy) |
 
 ### 📖 Progreso de la serie
 
@@ -183,7 +185,7 @@ Pasen o no, cada una tiene su ficha completa: la idea, cómo juega, los resultad
 |:-:|---|:-:|:-:|:-:|
 | 1 · *Portfolio Optimization: Theory and Application* | Daniel P. Palomar | 10 · [cerrado](books/001-portfolio-optimization) | **1** | [0](https://hmaquant.substack.com/p/216-quant-books-episode-0-reading) · [1](https://hmaquant.substack.com/p/216-quant-books-episode-1-risk-parity) · [2](https://hmaquant.substack.com/p/216-quant-books-episode-2-pairs-trading) · [3](https://hmaquant.substack.com/p/216-quant-books-episode-3-momentum) · [4](https://hmaquant.substack.com/p/216-quant-books-episode-4-risk-parity) · [5](https://hmaquant.substack.com/p/216-quant-books-episode-5-the-pairs) · [6](https://hmaquant.substack.com/p/216-quant-books-episode-6-minimum) · [7](https://hmaquant.substack.com/p/216-quant-books-episode-7-pairs-trading) · [8](https://hmaquant.substack.com/p/216-quant-books-episode-8-the-enhanced) · [9](https://hmaquant.substack.com/p/216-quant-books-episode-9-closing) · [10](https://hmaquant.substack.com/p/216-quant-books-episode-10-risk-parity) · [11](https://hmaquant.substack.com/p/216-quant-books-episode-11-the-first) |
 | 2 · *Lecture Notes in Empirical Asset Pricing* | Paul Söderlind | 7 · [cerrado](books/002-empirical-asset-pricing) | 0 | [12](https://hmaquant.substack.com/p/216-quant-books-episode-12-volatility) · [13](https://hmaquant.substack.com/p/216-quant-books-episode-13-sector) · [14](https://hmaquant.substack.com/p/216-quant-books-episode-14-timing) · [15](https://hmaquant.substack.com/p/216-quant-books-episode-15-variance) · [16](https://hmaquant.substack.com/p/216-quant-books-episode-16-low-beta) · [17](https://hmaquant.substack.com/p/216-quant-books-episode-17-currency) · [18](https://hmaquant.substack.com/p/216-quant-books-episode-18-four) · [19](https://hmaquant.substack.com/p/216-quant-books-episode-19-closing) |
-| 3 · *Tidy Finance with Python* | Frey, Scheuch, Voigt y Weiss | 1 · [en curso](books/003-tidy-finance-with-python) | 0 | [20](https://hmaquant.substack.com/p/216-quant-books-episode-20-the) |
+| 3 · *Tidy Finance with Python* | Frey, Scheuch, Voigt y Weiss | 2 · [en curso](books/003-tidy-finance-with-python) | 0 | [20](https://hmaquant.substack.com/p/216-quant-books-episode-20-the) · [21](https://hmaquant.substack.com/p/216-quant-books-episode-21-the) |
 
 <sub>Orden de lectura: primero los libros que proponen estrategias directas, luego las técnicas y al final los fundamentos.</sub>
 
