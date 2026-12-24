@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The model that learned the average · Strategy File 20</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an audit dossier. One narrow reading column, figures break wider, a stamped verdict up top.
+   Single deliberate dark look (OMA navy + gold), every color set explicitly. */
+:root {
+  --ink: #0b1626;        /* page ground, OMA navy */
+  --panel: #101f34;      /* raised surfaces */
+  --line: #22344f;       /* hairlines */
+  --text: #e9edf2;
+  --muted: #93a3b8;
+  --gold: #c9a227;       /* accent: the strategy */
+  --pass: #2fae86;
+  --fail: #e5534b;
+  --mid: #f2c94c;        /* middle-ground verdict */
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--text); font: 400 1rem/1.65 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 3.5rem; }
+.col { max-width: 68ch; }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.02; font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font: 500 0.78rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.stack { display: grid; gap: 1rem; }
+
+/* hero */
+.hero { display: grid; gap: 1.4rem; }
+.hero-top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; justify-content: space-between; }
+.hero-top > div { min-width: 0; flex: 1 1 520px; display: grid; gap: 1rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.stamp { flex: 0 0 auto; border: 2px solid var(--fail); color: var(--fail); padding: 0.7rem 1rem; transform: rotate(-3deg);
+  font: 600 0.8rem/1.35 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+.stamp.mid { border-color: var(--mid); color: var(--mid); }
+.stamp b { display: block; font: 700 1.6rem/1.1 var(--display); letter-spacing: 0.08em; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.fig { background: var(--panel); padding: 1rem 1.1rem; display: grid; gap: 0.2rem; }
+.fig .k { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.fig .v { font: 600 1.9rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.fig .s { font-size: 0.85rem; color: var(--muted); }
+.gold { color: var(--gold); }
+
+/* figures */
+figure { margin: 0; display: grid; gap: 0.6rem; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+figcaption { font-size: 0.88rem; color: var(--muted); max-width: 72ch; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; }
+.two > * { min-width: 0; }
+
+/* table */
+.tablebox { overflow-x: auto; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.6rem 0.8rem; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--panel); }
+tbody tr:last-child td { border-bottom: 0; }
+tr.us td { color: var(--gold); font-weight: 600; }
+td.grp { border-left: 1px solid var(--line); }
+
+/* pros/cons */
+.ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.ledger section { border-top: 3px solid var(--pass); padding-top: 1rem; display: grid; gap: 0.8rem; min-width: 0; }
+.ledger section.bad { border-top-color: var(--fail); }
+.ledger ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.6rem; }
+
+/* engine list */
+.checks { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.8rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.tag { font: 600 0.7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 0.15rem 0.4rem; text-align: center; }
+.tag.f { color: var(--fail); border: 1px solid var(--fail); }
+.tag.p { color: var(--pass); border: 1px solid var(--pass); }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); background: var(--panel); padding: 1.6rem; display: grid; gap: 1rem; }
+.verdict h2 { color: var(--gold); }
+.verdict-head { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
+.verdict-head > .stack { flex: 1 1 420px; min-width: 0; }
+
+/* cta */
+.cta { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.1rem; border: 1px solid var(--gold); color: var(--text); text-decoration: none; font-weight: 600; }
+.btn.primary { background: var(--gold); color: var(--ink); }
+.code { font: 600 1rem var(--mono); color: var(--gold); letter-spacing: 0.06em; }
+.fine { font-size: 0.8rem; color: var(--muted); max-width: 80ch; }
+@media (prefers-reduced-motion: no-preference) { .stamp { transition: transform .3s; } .stamp:hover { transform: rotate(0deg); } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">216 Quant Books · Episode 22 · Book 3 · Strategy 20 of the series</p>
+    <div class="hero-top">
+      <div>
+        <h1>The model that learned the average</h1>
+        <p class="lede">From <em>Tidy Finance with Python</em> (Frey, Scheuch, Voigt and Weiss, 2024): factor selection with an elastic net, fed with the classic factors and Goyal and Welch's market predictors. The book uses it to explain industry returns. We moved everything back a month and used it to pick S&amp;P 500 sectors. What does machine learning add to holding all nine?</p>
+      </div>
+    </div>
+    <div class="figures">
+      <div class="fig"><span class="k">Sharpe</span><span class="v">0.72</span><span class="s">1/N held 0.72 · SPY 0.77</span></div>
+      <div class="fig"><span class="k">CAGR</span><span class="v">12.4%</span><span class="s">1/N held 12.7% · SPY 13.9%</span></div>
+      <div class="fig"><span class="k">All nine sectors held</span><span class="v gold">121</span><span class="s">of 193 months · eight in another 50</span></div>
+      <div class="fig"><span class="k">Inputs kept, typical model</span><span class="v">3 of 29</span><span class="s">the validation shrinks the rest to zero</span></div>
+    </div>
+    <p class="fine">Sample January 2010 to 31 December 2025, the nine S&amp;P 500 sector ETFs, one elastic net per sector refitted every December from past data only, 9 rebuilt Goyal-Welch predictors plus market and size factors and their products, equal weight in the sectors with a positive forecast, 10 bp per side. Same engine and costs for every line.</p>
+  </header>
+
+  <section class="stack">
+    <p class="eyebrow">How it plays</p>
+    <h2>Right on top of equal weight</h2>
+    <div class="col stack">
+      <p>The book explains the excess return of ten industries with an elastic net: the Fama-French and q factors, the 13 predictors collected by Goyal and Welch, and every product of a factor and a predictor, with ridge, lasso or a mix chosen on rolling windows. Everything enters from the same month, so it describes returns; it doesn't forecast them, and there is no trading rule.</p>
+      <p>We made it one. <strong>At every month's close, one elastic net per sector forecasts next month's return over the T-bill from 29 inputs known at that moment, and the portfolio holds, at equal weight, the sectors with a positive forecast.</strong> The penalty and the ridge/lasso mix are chosen as in the book: 60-month training and 48-month validation windows, 100 penalty values, mixes of 0, 0.5 and 1, lowest average error. The models are refitted every December from December 2009 on all the data since mid-2000, with an intercept, because a forecast needs the average. T-bills if no sector is positive. It only trades when the set of sectors changes: 46 times in 16 years.</p>
+      <p>The result: a Sharpe of 0.72 and 12.4% a year, the same as the nine sectors bought at equal weight in December 2009 and left alone. SPY made 13.9% with a Sharpe of 0.77.</p>
+    </div>
+    <figure>
+      <img src="img/01_curvas.png" alt="Growth of one dollar for the elastic net portfolio, equal weight bought in 2009 and held, and SPY, 2010 to 2026" width="1200" height="675" loading="lazy">
+      <figcaption>Growth of 1, log scale, after costs. The equal-weight line is the 1/N of December 2009, never rebalanced. 2026 played no part in designing anything.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">The inputs</p>
+    <h2>Goyal-Welch, rebuilt every month</h2>
+    <div class="col stack">
+      <p>Goyal and Welch publish their sheet once a year, and the latest one ends in December 2025, so with it this strategy couldn't run in 2026. We rebuilt nine of their predictors month by month from public sources that update every month, and used their sheet only to check our versions. The factors are approximated with ETFs: the market as SPY over T-bills and size as IWM over SPY. There are no value or q factors.</p>
+    </div>
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr><th scope="col">Predictor</th><th scope="col" style="text-align:left">How we rebuild it</th><th scope="col">Correlation with Goyal-Welch</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dividend-price ratio (dp)</td><td style="text-align:left">Trailing 12-month SPY dividends over SPY's close</td><td>0.985</td></tr>
+          <tr><td>Dividend yield (dy)</td><td style="text-align:left">The same dividends over the previous close</td><td>0.986</td></tr>
+          <tr><td>Stock variance (svar)</td><td style="text-align:left">Sum of squared daily SPY returns in the month</td><td>0.990</td></tr>
+          <tr><td>T-bill rate (tbl)</td><td style="text-align:left">3-month T-bill, monthly average</td><td>1.000</td></tr>
+          <tr><td>Long-term yield (lty)</td><td style="text-align:left">20-year Treasury yield at the month's close</td><td>0.990</td></tr>
+          <tr><td>Term spread (tms)</td><td style="text-align:left">lty − tbl</td><td>0.994</td></tr>
+          <tr><td>Long-term bond return (ltr)</td><td style="text-align:left">Monthly return of a 20-year par bond, priced from the yield</td><td>0.968</td></tr>
+          <tr><td>Default spread (dfy)</td><td style="text-align:left">Moody's Baa over the 10-year Treasury, instead of Baa over Aaa</td><td>0.853</td></tr>
+          <tr><td>Inflation (infl)</td><td style="text-align:left">Seasonally adjusted CPI, the last one published (they use the raw index)</td><td>0.838</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Monthly series, June 2000 to December 2025. Left out: earnings-price, dividend payout, book-to-market and net equity issuance, which need earnings, balance sheets or share issuance that can't be rebuilt every month from public data.</p>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">What the model learned</p>
+    <h2>Mostly, "up a bit"</h2>
+    <div class="col stack">
+      <p>The model held all nine sectors in 121 of 193 months and eight in another 50. The average forecast was +0.63% a month, and the average gap between sectors only 0.41 points. Ridge, lasso and the half mix each won about a third of the yearly fits, but the validation kept choosing heavy penalties: the typical model kept 3 of its 29 inputs. In 2022, five of the nine sectors had the same forecast every month, their average return in the training years.</p>
+    </div>
+    <div class="two">
+      <figure>
+        <img src="img/02_sectores.png" alt="Chart of which sectors the model held each month, 2010 to 2026" width="1200" height="675" loading="lazy">
+        <figcaption>Almost always all nine.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/03_previsiones.png" alt="Chart of the monthly forecasts for each sector" width="1200" height="675" loading="lazy">
+        <figcaption>Next month's forecast for each sector, close to its own average most of the time.</figcaption>
+      </figure>
+    </div>
+    <figure>
+      <img src="img/previsiones.gif" alt="Animation of next month's forecast for each sector, month by month" width="768" height="432" loading="lazy">
+      <figcaption>The forecasts, month by month. Below zero, the sector is out.</figcaption>
+    </figure>
+    <div class="col stack">
+      <p>The one big call was leaving Technology out from December 2009 to the end of 2014, 60 months: its average return over the training years, 2000 to 2009, was negative because of the dot-com bust. Financials were out for 23 months, mostly in 2010 to 2014. Every other sector, hardly ever.</p>
+    </div>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">The record</p>
+    <h2>Take the inputs away and nothing changes</h2>
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr><th scope="col">Portfolio</th><th scope="col">Sharpe</th><th scope="col">CAGR</th><th scope="col">Vol</th><th scope="col">Max DD</th><th scope="col" class="grp">2026</th></tr>
+        </thead>
+        <tbody>
+          <tr class="us"><td>Elastic net, everything (the strategy)</td><td>0.72</td><td>12.4%</td><td>16.3%</td><td>−35.8%</td><td class="grp">16.7%</td></tr>
+          <tr><td>Factors only, no Goyal-Welch</td><td>0.72</td><td>12.7%</td><td>16.7%</td><td>−36.0%</td><td class="grp">19.7%</td></tr>
+          <tr><td>Goyal-Welch only, no factors</td><td>0.72</td><td>12.5%</td><td>16.5%</td><td>−35.8%</td><td class="grp">20.4%</td></tr>
+          <tr><td>Mean only, no inputs at all</td><td>0.72</td><td>12.7%</td><td>16.6%</td><td>−35.2%</td><td class="grp">17.8%</td></tr>
+          <tr><td>Equal weight, bought in December 2009 and held</td><td>0.72</td><td>12.7%</td><td>16.6%</td><td>−34.6%</td><td class="grp">16.5%</td></tr>
+          <tr><td>The book's fit, no intercept</td><td>0.56</td><td>10.3%</td><td>18.2%</td><td>−44.3%</td><td class="grp">5.1%</td></tr>
+          <tr><td>SPY buy and hold</td><td>0.77</td><td>13.9%</td><td>17.2%</td><td>−33.7%</td><td class="grp">13.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">2010–2025 sample unless marked. 2026 is the return from January to 29 October, the last day of data. The equal-weight line is never rebalanced: it's the 1/N of December 2009 left to drift. Sharpe over the T-bill rate.</p>
+    <div class="col stack">
+      <p>With only the two factors, only the Goyal-Welch predictors, or no inputs at all, the Sharpe stays at 0.72. Without the intercept, the book's way, every forecast swings around zero: 32 months entirely in T-bills, and three sectors or fewer in 83 of 193 months. That costs it: 0.56.</p>
+    </div>
+    <figure>
+      <img src="img/05_comparacion.png" alt="Bar chart of the Sharpe ratio of the strategy and its variants, with SPY" width="1200" height="675" loading="lazy">
+      <figcaption>Take the variables away and nothing changes. Take the average away and it gets worse.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">Where it helps and where it hurts</p>
+    <h2>A good 2022, for a plain reason</h2>
+    <div class="col stack">
+      <p>2022 was its best relative year: −3.7%, against −13.1% for equal weight and −18.2% for SPY. Not because the model saw it coming. At the end of October 2021 Energy came back in and the portfolio went back to equal weight in all nine, about 11% each. The 1/N left alone since 2009 had drifted by then into 21% Technology, 18% Consumer Discretionary and 3% Energy, the sector that led 2022.</p>
+      <p>In 2023 it made +11.2%, against +18.7% and +26.2%; in 2020, +10.1% against +15.7% and +18.3%. It beat equal weight in 4 of 16 years and SPY in 4. Its worst fall was −35.8%, in February and March 2020, the same weeks as everyone else. The worst month was March 2020, −13.6%.</p>
+    </div>
+    <figure>
+      <img src="img/04_caidas.png" alt="Drawdown chart of the strategy, equal weight held and SPY" width="1200" height="675" loading="lazy">
+      <figcaption>Fall from the previous high.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">What the engine checked</p>
+    <h2>58 checks, frozen before the run</h2>
+    <div class="col stack">
+      <p>YGGDRASIL runs the same 58 checks on every strategy, and every variant we looked at counts against it: 22 attempts here, including the six earlier strategies of the series on the same nine sectors.</p>
+    </div>
+    <div class="two">
+      <figure>
+        <img src="img/06_motor.png" alt="Bar chart of passed and failed checks per audit block" width="1200" height="675" loading="lazy">
+        <figcaption>Clean, robust and no fluke, but nothing of its own.</figcaption>
+      </figure>
+      <ul class="checks">
+        <li><span class="tag p">pass</span><span><strong>No look-ahead.</strong> Cut the future off at 15 different dates and the earlier decisions don't change.</span></li>
+        <li><span class="tag p">pass</span><span><strong>Not a lucky draw.</strong> A positive Sharpe survives after counting the 22 attempts.</span></li>
+        <li><span class="tag p">pass</span><span><strong>Costs and delays barely touch it.</strong> 0.69 at five times the costs, 0.73 a day late.</span></li>
+        <li><span class="tag f">fail</span><span><strong>It adds nothing to equal weight.</strong> Remove the macro inputs, the factors or the model, and the result is the same.</span></li>
+        <li><span class="tag f">fail</span><span><strong>It loses to SPY.</strong> Correlation 0.96, beta 0.91, alpha −0.4% a year.</span></li>
+        <li><span class="tag f">fail</span><span><strong>The timing isn't the point.</strong> The same weights shifted in time do as well or better about one time in seven.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ledger" aria-label="Strengths and weaknesses">
+    <section>
+      <h3>What it does well</h3>
+      <ul>
+        <li>Earns what the nine sectors earn, with a sensible, always diversified portfolio.</li>
+        <li>Settings barely matter: training window, refit frequency and entry level, one at a time, keep it between 0.65 and 0.73, except with the strictest entry, 0.54.</li>
+        <li>No single sector makes it: leave any one out and it stays between 0.68 and 0.76.</li>
+        <li>Cheap to run, clean data and code, and not a fluke.</li>
+      </ul>
+    </section>
+    <section class="bad">
+      <h3>Where it falls short</h3>
+      <ul>
+        <li>The model, the factors and the macro predictors add nothing over the average.</li>
+        <li>A lower Sharpe and return than SPY, and a deeper worst fall.</li>
+        <li>A correlation of 0.96 with SPY and a negative alpha.</li>
+        <li>Its one strong call, no Technology until 2014, came from the dot-com average.</li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="verdict">
+    <div class="verdict-head">
+      <div class="stack">
+        <p class="eyebrow">The verdict</p>
+        <h2>Not accepted.</h2>
+      </div>
+      <div class="stamp" aria-label="Verdict: not accepted by YGGDRASIL">Audited by YGGDRASIL<b>Not accepted</b>strategy 20 · 58 checks</div>
+    </div>
+    <p>It isn't a bad strategy: it earns what the nine sectors earn at equal weight, with the same falls, and it would have been easy to hold.</p>
+    <p>But the machine learning doesn't add anything. On monthly sector returns, the validation keeps choosing to shrink each forecast to the sector's past average, and that means holding everything. The only time it took a strong view, keeping Technology out for five years, came from that average too.</p>
+  </section>
+
+  <footer class="cta">
+    <p class="eyebrow">Follow the series</p>
+    <h2>213 books to go</h2>
+    <p class="col">Every strategy we audit gets a file like this one, passed or not. The full report, with every test the engine ran, is in <a href="https://www.omaquant.com/research?cupon=OMAQUANT-10">OMA Research</a>. Star the repo to follow along, and share it for <strong>10% off any OMA Quant product</strong> with the code <span class="code">OMAQUANT-10</span>.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/HMphysics/Strategies-OMA-Quant">⭐ Star the repo</a>
+      <a class="btn" href="https://www.omaquant.com/pricing?cupon=OMAQUANT-10">OMA Quant · 10% off</a>
+      <a class="btn" href="https://hmaquant.substack.com/p/216-quant-books-episode-22-the">Episode 22 on Substack</a>
+      <a class="btn" href="https://x.com/_HMPhysics_">Follow @_HMPhysics_</a>
+    </div>
+    <p class="fine">Book: Christoph Frey, Christoph Scheuch, Stefan Voigt and Patrick Weiss, <em>Tidy Finance with Python</em>, Chapman and Hall/CRC (2024), free to read at <a href="https://www.tidy-finance.org/">tidy-finance.org</a>; the model is in the chapter "Factor Selection via Machine Learning". Predictors from Welch and Goyal (2008), "A Comprehensive Look at the Empirical Performance of Equity Premium Prediction", <em>Review of Financial Studies</em>, with Amit Goyal's updated data used only as a check. Nine S&amp;P 500 sector ETFs instead of ten Fama-French industries, everything lagged one month, an intercept added, 9 of the 13 predictors rebuilt from monthly public data, and the market and size factors approximated with ETFs. The book belongs to its authors. This is educational content, not financial advice. Backtests, however rigorous, do not guarantee future returns.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
