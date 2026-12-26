@@ -4,7 +4,7 @@
 
 **216 Quant Books · Episodes 20 to 23** · Book 3 of 216 · Christoph Frey, Christoph Scheuch, Stefan Voigt and Patrick Weiss, *Tidy Finance with Python* (Chapman and Hall/CRC, 2024)
 
-**[📖 Episode 23, closing the book](https://hmaquant.substack.com/p/216-quant-books-episode-23-closing)** · **[🧵 Thread on X](⟦HILO⟧)** · **[📖 Episode 20](https://hmaquant.substack.com/p/216-quant-books-episode-20-the)** · **[📖 Episode 21](https://hmaquant.substack.com/p/216-quant-books-episode-21-the)** · **[📖 Episode 22](https://hmaquant.substack.com/p/216-quant-books-episode-22-the)** · **[📚 The book, free online](https://www.tidy-finance.org/)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
+**[📖 Episode 23, closing the book](https://hmaquant.substack.com/p/216-quant-books-episode-23-closing)** · **[🧵 Thread on X](https://x.com/_HMPhysics_/status/2136946962536476934)** · **[📖 Episode 20](https://hmaquant.substack.com/p/216-quant-books-episode-20-the)** · **[📖 Episode 21](https://hmaquant.substack.com/p/216-quant-books-episode-21-the)** · **[📖 Episode 22](https://hmaquant.substack.com/p/216-quant-books-episode-22-the)** · **[📚 The book, free online](https://www.tidy-finance.org/)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
 
 </div>
 
