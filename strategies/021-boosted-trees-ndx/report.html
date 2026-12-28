@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The trees that memorized the past · Strategy File 21</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an audit dossier. One narrow reading column, figures break wider, a stamped verdict up top.
+   Single deliberate dark look (OMA navy + gold), every color set explicitly. */
+:root {
+  --ink: #0b1626;        /* page ground, OMA navy */
+  --panel: #101f34;      /* raised surfaces */
+  --line: #22344f;       /* hairlines */
+  --text: #e9edf2;
+  --muted: #93a3b8;
+  --gold: #c9a227;       /* accent: the strategy */
+  --pass: #2fae86;
+  --fail: #e5534b;
+  --mid: #f2c94c;        /* middle-ground verdict */
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--text); font: 400 1rem/1.65 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 3.5rem; }
+.col { max-width: 68ch; }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.02; font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font: 500 0.78rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.stack { display: grid; gap: 1rem; }
+
+/* hero */
+.hero { display: grid; gap: 1.4rem; }
+.hero-top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; justify-content: space-between; }
+.hero-top > div { min-width: 0; flex: 1 1 520px; display: grid; gap: 1rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.stamp { flex: 0 0 auto; border: 2px solid var(--fail); color: var(--fail); padding: 0.7rem 1rem; transform: rotate(-3deg);
+  font: 600 0.8rem/1.35 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+.stamp.mid { border-color: var(--mid); color: var(--mid); }
+.stamp b { display: block; font: 700 1.6rem/1.1 var(--display); letter-spacing: 0.08em; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.fig { background: var(--panel); padding: 1rem 1.1rem; display: grid; gap: 0.2rem; }
+.fig .k { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.fig .v { font: 600 1.9rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.fig .s { font-size: 0.85rem; color: var(--muted); }
+.gold { color: var(--gold); }
+
+/* figures */
+figure { margin: 0; display: grid; gap: 0.6rem; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+figcaption { font-size: 0.88rem; color: var(--muted); max-width: 72ch; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; }
+.two > * { min-width: 0; }
+
+/* table */
+.tablebox { overflow-x: auto; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.6rem 0.8rem; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--panel); }
+tbody tr:last-child td { border-bottom: 0; }
+tr.us td { color: var(--gold); font-weight: 600; }
+td.grp { border-left: 1px solid var(--line); }
+
+/* pros/cons */
+.ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.ledger section { border-top: 3px solid var(--pass); padding-top: 1rem; display: grid; gap: 0.8rem; min-width: 0; }
+.ledger section.bad { border-top-color: var(--fail); }
+.ledger ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.6rem; }
+
+/* engine list */
+.checks { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.8rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.tag { font: 600 0.7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 0.15rem 0.4rem; text-align: center; }
+.tag.f { color: var(--fail); border: 1px solid var(--fail); }
+.tag.p { color: var(--pass); border: 1px solid var(--pass); }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); background: var(--panel); padding: 1.6rem; display: grid; gap: 1rem; }
+.verdict h2 { color: var(--gold); }
+.verdict-head { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
+.verdict-head > .stack { flex: 1 1 420px; min-width: 0; }
+
+/* cta */
+.cta { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.1rem; border: 1px solid var(--gold); color: var(--text); text-decoration: none; font-weight: 600; }
+.btn.primary { background: var(--gold); color: var(--ink); }
+.code { font: 600 1rem var(--mono); color: var(--gold); letter-spacing: 0.06em; }
+.fine { font-size: 0.8rem; color: var(--muted); max-width: 80ch; }
+@media (prefers-reduced-motion: no-preference) { .stamp { transition: transform .3s; } .stamp:hover { transform: rotate(0deg); } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">216 Quant Books · Episode 24 · Book 4 · Strategy 21 of the series</p>
+    <div class="hero-top">
+      <div>
+        <h1>The trees that memorized the past</h1>
+        <p class="lede">From <em>Machine Learning for Factor Investing</em> (Coqueret and Guida): 80 boosted trees study five years of data every month and buy the half of the market with the best forecasts. We ran the book's own backtest on the Nasdaq-100. What does the model add to owning all of it?</p>
+      </div>
+    </div>
+    <div class="figures">
+      <div class="fig"><span class="k">Sharpe</span><span class="v">0.72</span><span class="s">1/N 0.74 · QQQ 0.88</span></div>
+      <div class="fig"><span class="k">CAGR</span><span class="v">14.7%</span><span class="s">1/N 15.2% · QQQ 19.6%</span></div>
+      <div class="fig"><span class="k">Fit on what it studied</span><span class="v gold">0.86</span><span class="s">rank correlation, 1 is perfect</span></div>
+      <div class="fig"><span class="k">Fit on the next 12 months</span><span class="v">0.01</span><span class="s">rank correlation, 0 is no idea</span></div>
+    </div>
+    <p class="fine">Sample January 2013 to 31 December 2025, Nasdaq-100 with each year's actual members, 9 inputs from price and volume, 80 boosted trees retrained every month on 60 months of data, equal weight in the half with the best forecasts, 10 bp per side. Same engine and costs for every line.</p>
+  </header>
+
+  <section class="stack">
+    <p class="eyebrow">How it plays</p>
+    <h2>The same line as equal weight</h2>
+    <div class="col stack">
+      <p>The book puts its pieces together in chapter 12: about 1,200 US companies, 93 inputs, and boosted trees trained every month on the five years that end 12 months before. From 2007 to 2018 they earn 1.26% a month against 0.97% for equal weight, before costs and changing 57% of the portfolio every month.</p>
+      <p>We kept the recipe and changed the ingredients. <strong>At every month's close, 80 trees trained from scratch forecast each stock's next 12 months, and the portfolio holds, at equal weight, the half with the best forecasts.</strong> The inputs are the nine that need only price and volume: momentum, volatility, momentum divided by volatility, and dollar volume. The trees study only the best and worst 20% of past cases, as the book advises, and only returns that were already known on the day.</p>
+      <p>The result: a Sharpe of 0.72 and 14.7% a year. Equal weight in the same stocks made 15.2% with 0.74. QQQ made 19.6% with 0.88.</p>
+    </div>
+    <figure>
+      <img src="img/01_curvas.png" alt="Growth of one dollar for the boosted trees, equal weight and QQQ, 2013 to 2026" width="1200" height="675" loading="lazy">
+      <figcaption>Growth of 1, log scale, after costs. 2026 played no part in designing anything.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">What the trees learned</p>
+    <h2>The past, almost by heart</h2>
+    <div class="col stack">
+      <p>On the rows it studied, each month's model ranks the stocks with a correlation of 0.86. Add the middle rows it skipped and it's 0.63. On the 12 months that followed: 0.01. From 2014 to early 2018 there was something, 0.09 on average; the models of early 2020 and late 2022 pointed the wrong way.</p>
+    </div>
+    <figure>
+      <img src="img/02_aprende.png" alt="Line chart: rank correlation of the forecasts on the training rows, near 0.86, and on the next 12 months, around zero" width="1200" height="675" loading="lazy">
+      <figcaption>The target is the 12-month return, scaled down for volatile stocks.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/aprende.gif" alt="Animation: for each December, forecast against outcome on the training rows and on the following year" width="768" height="432" loading="lazy">
+      <figcaption>Left, what each December's model studied. Right, the year that came next.</figcaption>
+    </figure>
+    <div class="col stack">
+      <p>Volatility is what the trees use most, 39% of their gain, followed by dollar volume, 34%. What they buy is close to the whole index: around the 44th percentile of volatility, and within four points of the middle on everything else.</p>
+    </div>
+    <figure>
+      <img src="img/03_compra.png" alt="Two charts: share of the trees' gain by input, and average percentile of the stocks bought" width="1200" height="675" loading="lazy">
+      <figcaption>What goes in, and what comes out.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">The record</p>
+    <h2>Take the model away and nothing is lost</h2>
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr><th scope="col">Portfolio</th><th scope="col">Sharpe</th><th scope="col">CAGR</th><th scope="col">Vol</th><th scope="col">Max DD</th><th scope="col">Traded per month</th><th scope="col" class="grp">2026</th></tr>
+        </thead>
+        <tbody>
+          <tr class="us"><td>Boosted trees (the strategy)</td><td>0.72</td><td>14.7%</td><td>19.5%</td><td>−33.2%</td><td>58%</td><td class="grp">4.6%</td></tr>
+          <tr><td>Momentum only, no model</td><td>0.72</td><td>15.6%</td><td>20.9%</td><td>−32.4%</td><td>33%</td><td class="grp">12.6%</td></tr>
+          <tr><td>Linear model (ridge), same data</td><td>0.68</td><td>14.2%</td><td>20.3%</td><td>−36.3%</td><td>31%</td><td class="grp">10.5%</td></tr>
+          <tr><td>Trees with a 1-month target</td><td>0.69</td><td>14.0%</td><td>19.4%</td><td>−32.0%</td><td>87%</td><td class="grp">4.4%</td></tr>
+          <tr><td>Trees without the extremes filter</td><td>0.71</td><td>14.4%</td><td>19.5%</td><td>−32.6%</td><td>59%</td><td class="grp">3.5%</td></tr>
+          <tr><td>Equal weight, reset when the members change</td><td>0.74</td><td>15.2%</td><td>19.6%</td><td>−32.2%</td><td>4%</td><td class="grp">18.4%</td></tr>
+          <tr><td>Equal weight, reset every month</td><td>0.73</td><td>15.0%</td><td>19.8%</td><td>−32.6%</td><td>8%</td><td class="grp">12.9%</td></tr>
+          <tr><td>QQQ buy and hold</td><td>0.88</td><td>19.6%</td><td>20.8%</td><td>−35.1%</td><td>0%</td><td class="grp">3.2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">2013–2025 sample unless marked. 2026 is the return from January to 14 December, the last day of data. Sharpe over the T-bill rate.</p>
+    <div class="col stack">
+      <p>Before the test, the rules said the idea would count only if it beat equal weight, momentum alone and a linear model, all three. It beat the linear model. The gap with equal weight, half a point a year, is well inside the noise. The gap with QQQ, almost five points a year, isn't.</p>
+    </div>
+    <figure>
+      <img src="img/05_comparacion.png" alt="Bar chart of the Sharpe ratio of the strategy, equal weight, momentum, ridge and two variants, with QQQ" width="1200" height="675" loading="lazy">
+      <figcaption>Same stocks, dates and costs.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">Where it helps and where it hurts</p>
+    <h2>A good 2025, a poor 2020</h2>
+    <div class="col stack">
+      <p>Its best years against equal weight were 2025, +22.8% against +17.0%, and 2019, +39.5% against +36.2%. The worst was 2020: +30.5% against +39.5%, with QQQ at +48.4%. It beat equal weight in 7 of 13 years and QQQ in 5. The worst month was April 2022, −11.3%.</p>
+    </div>
+    <figure>
+      <img src="img/04_caidas.png" alt="Drawdown chart of the strategy, equal weight and QQQ" width="1200" height="675" loading="lazy">
+      <figcaption>Fall from the previous high.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">What the engine checked</p>
+    <h2>58 checks, frozen before the run</h2>
+    <div class="col stack">
+      <p>YGGDRASIL runs the same 58 checks on every strategy, and every variant we looked at counts against it: 43 attempts here, including eight earlier strategies of ours on the same stocks or with the same idea.</p>
+    </div>
+    <div class="two">
+    <figure>
+      <img src="img/06_motor.png" alt="Bar chart of passed and failed checks per audit block" width="1200" height="675" loading="lazy">
+      <figcaption>Clean and robust, but it adds nothing to the index.</figcaption>
+    </figure>
+      <ul class="checks">
+        <li><span class="tag p">pass</span><span><strong>The data and the code are clean.</strong> No look-ahead: cutting off the future at 15 different dates leaves every earlier decision unchanged.</span></li>
+        <li><span class="tag p">pass</span><span><strong>Not a lucky draw.</strong> After counting the 43 attempts, a positive Sharpe survives.</span></li>
+        <li><span class="tag p">pass</span><span><strong>It takes costs and delays.</strong> 0.57 with five times the costs, 0.71 trading a day late.</span></li>
+        <li><span class="tag f">fail</span><span><strong>The model does nothing.</strong> Replace it with equal weight and the Sharpe goes up a little, from 0.72 to 0.74.</span></li>
+        <li><span class="tag f">fail</span><span><strong>It loses to QQQ.</strong> In Sharpe and return, with a correlation of 0.95 and a beta of 0.88. After adjusting for the index, the alpha is −2.5% a year.</span></li>
+        <li><span class="tag f">fail</span><span><strong>The timing isn't the point.</strong> Shuffle the dates of the same weights and they do as well or better 96% of the time.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ledger" aria-label="Strengths and weaknesses">
+    <section>
+      <h3>What it does well</h3>
+      <ul>
+        <li>Half of the Nasdaq-100 at equal weight: diversified, with 49 stocks on average.</li>
+        <li>Settings barely matter: 27 variants, all between 0.64 and 0.75.</li>
+        <li>No single stock makes it: take out any one and the lowest Sharpe is 0.70.</li>
+        <li>It made money in 11 of 13 years.</li>
+      </ul>
+    </section>
+    <section class="bad">
+      <h3>Where it falls short</h3>
+      <ul>
+        <li>What the trees learn from the past doesn't carry over to the next year.</li>
+        <li>Equal weight and a one-line momentum rule do the same or better.</li>
+        <li>It trades 58% of the portfolio every month.</li>
+        <li>A lower Sharpe and return than QQQ, and a negative alpha.</li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="verdict">
+    <div class="verdict-head">
+      <div class="stack">
+        <p class="eyebrow">The verdict</p>
+        <h2>Not accepted.</h2>
+      </div>
+      <div class="stamp" aria-label="Verdict: not accepted by YGGDRASIL">Audited by YGGDRASIL<b>Not accepted</b>strategy 21 · 58 checks</div>
+    </div>
+    <p>It isn't a bad portfolio: half of the Nasdaq-100 at equal weight, with the same falls and almost the same return.</p>
+    <p>But the model doesn't earn its place. It had to beat equal weight, momentum alone and a linear model, and it only beat the last one, trading more than half of the portfolio every month. The book's trees had ten times more stocks and inputs to learn from; these learned the past and nothing that carried over.</p>
+  </section>
+
+  <footer class="cta">
+    <p class="eyebrow">Follow the series</p>
+    <h2>212 books to go</h2>
+    <p class="col">Every strategy we audit gets a file like this one, passed or not. The full report, with every test the engine ran, is in <a href="https://www.omaquant.com/research?cupon=OMAQUANT-10">OMA Research</a>. Star the repo to follow along, and share it for <strong>10% off any OMA Quant product</strong> with the code <span class="code">OMAQUANT-10</span>.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/HMphysics/Strategies-OMA-Quant">⭐ Star the repo</a>
+      <a class="btn" href="https://www.omaquant.com/pricing?cupon=OMAQUANT-10">OMA Quant · 10% off</a>
+      <a class="btn" href="https://hmaquant.substack.com/p/216-quant-books-episode-24-the">Episode 24 on Substack</a>
+      <a class="btn" href="https://x.com/_HMPhysics_">Follow @_HMPhysics_</a>
+    </div>
+    <p class="fine">Book: Guillaume Coqueret and Tony Guida, <em>Machine Learning for Factor Investing</em>, free to read at <a href="https://www.mlfactor.com/">mlfactor.com</a>. The strategy follows the portfolio backtest in chapter 12, with the label and sampling choices of chapter 4 and the boosted trees of chapter 6. Nasdaq-100 instead of about 1,200 US stocks, 9 of the 93 inputs, and our own implementation of the trees. Companies that stopped trading have prices adjusted for splits but not dividends. The book belongs to its authors. This is educational content, not financial advice. Backtests, however rigorous, do not guarantee future returns.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
