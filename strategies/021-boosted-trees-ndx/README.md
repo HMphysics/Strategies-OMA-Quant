@@ -4,7 +4,7 @@
 
 **216 Quant Books · Episode 24** · Book 4 · Coqueret and Guida, *Machine Learning for Factor Investing*
 
-**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-24-the)** · **[🧵 Thread on X](https://x.com/_HMPhysics_)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
+**[📖 Full episode on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-24-the)** · **[🧵 Thread on X](https://x.com/_HMPhysics_/status/2137492297021329793)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
 
 </div>
 
