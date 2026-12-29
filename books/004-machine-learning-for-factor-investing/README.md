@@ -4,7 +4,7 @@
 
 **216 Quant Books · From episode 24** · Book 4 of 216 · Guillaume Coqueret and Tony Guida, *Machine Learning for Factor Investing* (2023)
 
-**[📖 Episode 24 on Substack](https://hmaquant.substack.com/p/216-quant-books-episode-24-the)** · **[📚 The book, free online](https://www.mlfactor.com/)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
+**[📖 Episode 24](https://hmaquant.substack.com/p/216-quant-books-episode-24-the)** · **[📖 Episode 25](https://hmaquant.substack.com/p/216-quant-books-episode-25-ten)** · **[📚 The book, free online](https://www.mlfactor.com/)** · **[𝕏 @_HMPhysics_](https://x.com/_HMPhysics_)**
 
 </div>
 
@@ -21,6 +21,7 @@ What sets it apart is how little it promises. Most of its models barely beat a f
 | # | Strategy | Chapter | Years | Sharpe | Index Sharpe | Max DD | Index DD | 2026 return | Verdict | File |
 |:-:|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 21 | Boosted trees on the Nasdaq-100 | 12, with 4 and 6 | 2013-2025 | 0.72 | 0.88 (QQQ) | −33.2% | −35.1% | +4.6% | Not accepted | [open](../../strategies/021-boosted-trees-ndx) |
+| 22 | Ten neural networks on the Nasdaq-100 | 7, with 12 | 2013-2025 | 0.70 | 0.88 (QQQ) | −35.1% | −35.1% | +13.9% | 🟡 Middle ground | [open](../../strategies/022-neural-networks-ndx) |
 
 <sub>10 bp per side. Index: buying QQQ over the same years. 2026 is unseen data, to 14 December. Sharpe over the T-bill rate.</sub>
 
@@ -36,6 +37,7 @@ More ideas from the book are queued, each one with its own episode. This page gr
 
 **Estrategias del libro hasta ahora.**
 - **[Estrategia 21 · Boosting de árboles en el Nasdaq-100](../../strategies/021-boosted-trees-ndx)**: 80 árboles, reentrenados cada mes, compran la mitad del índice con mejor previsión. Se aprenden el pasado y no aciertan el año siguiente. Sharpe 0,72 frente a 0,74 del 1/N y 0,88 de QQQ. No aceptada.
+- **[Estrategia 22 · Diez redes neuronales en el Nasdaq-100](../../strategies/022-neural-networks-ndx)**: la media de diez redes, reentrenadas cada diciembre, elige la mitad del índice. Casi todo lo que aprenden es una línea recta, y una regresión rinde lo mismo. Sharpe 0,70 frente a 0,74 del 1/N y 0,88 de QQQ. Media: no pasa el listón, pero no es una mala cartera.
 
 Hay más ideas del libro en cola, cada una con su episodio. Esta página crece a medida que pasan por YGGDRASIL.
 
