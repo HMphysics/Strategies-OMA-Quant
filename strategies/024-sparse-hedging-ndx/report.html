@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What the neighbors can't explain · Strategy File 24</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an audit dossier. One narrow reading column, figures break wider, a stamped verdict up top.
+   Single deliberate dark look (OMA navy + gold), every color set explicitly. */
+:root {
+  --ink: #0b1626;        /* page ground, OMA navy */
+  --panel: #101f34;      /* raised surfaces */
+  --line: #22344f;       /* hairlines */
+  --text: #e9edf2;
+  --muted: #93a3b8;
+  --gold: #c9a227;       /* accent: the strategy */
+  --pass: #2fae86;
+  --fail: #e5534b;
+  --mid: #f2c94c;        /* middle-ground verdict */
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--ink); color: var(--text); font: 400 1rem/1.65 var(--body); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 3.5rem; }
+.col { max-width: 68ch; }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.02; font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font: 500 0.78rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.stack { display: grid; gap: 1rem; }
+
+/* hero */
+.hero { display: grid; gap: 1.4rem; }
+.hero-top { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; justify-content: space-between; }
+.hero-top > div { min-width: 0; flex: 1 1 520px; display: grid; gap: 1rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.stamp { flex: 0 0 auto; border: 2px solid var(--fail); color: var(--fail); padding: 0.7rem 1rem; transform: rotate(-3deg);
+  font: 600 0.8rem/1.35 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; text-align: center; }
+.stamp.mid { border-color: var(--mid); color: var(--mid); }
+.stamp b { display: block; font: 700 1.6rem/1.1 var(--display); letter-spacing: 0.08em; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.fig { background: var(--panel); padding: 1rem 1.1rem; display: grid; gap: 0.2rem; }
+.fig .k { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.fig .v { font: 600 1.9rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.fig .s { font-size: 0.85rem; color: var(--muted); }
+.gold { color: var(--gold); }
+
+/* figures */
+figure { margin: 0; display: grid; gap: 0.6rem; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+figcaption { font-size: 0.88rem; color: var(--muted); max-width: 72ch; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; }
+.two > * { min-width: 0; }
+
+/* table */
+.tablebox { overflow-x: auto; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.6rem 0.8rem; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font: 500 0.72rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--panel); }
+tbody tr:last-child td { border-bottom: 0; }
+tr.us td { color: var(--gold); font-weight: 600; }
+td.grp { border-left: 1px solid var(--line); }
+
+/* pros/cons */
+.ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.ledger section { border-top: 3px solid var(--pass); padding-top: 1rem; display: grid; gap: 0.8rem; min-width: 0; }
+.ledger section.bad { border-top-color: var(--fail); }
+.ledger ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.6rem; }
+
+/* engine list */
+.checks { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.8rem; align-items: baseline; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.tag { font: 600 0.7rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; padding: 0.15rem 0.4rem; text-align: center; }
+.tag.f { color: var(--fail); border: 1px solid var(--fail); }
+.tag.p { color: var(--pass); border: 1px solid var(--pass); }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); background: var(--panel); padding: 1.6rem; display: grid; gap: 1rem; }
+.verdict h2 { color: var(--gold); }
+.verdict-head { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
+.verdict-head > .stack { flex: 1 1 420px; min-width: 0; }
+
+/* cta */
+.cta { display: grid; gap: 1rem; border-top: 1px solid var(--line); padding-top: 2rem; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.1rem; border: 1px solid var(--gold); color: var(--text); text-decoration: none; font-weight: 600; }
+.btn.primary { background: var(--gold); color: var(--ink); }
+.code { font: 600 1rem var(--mono); color: var(--gold); letter-spacing: 0.06em; }
+.fine { font-size: 0.8rem; color: var(--muted); max-width: 80ch; }
+@media (prefers-reduced-motion: no-preference) { .stamp { transition: transform .3s; } .stamp:hover { transform: rotate(0deg); } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">216 Quant Books · Episode 27 · Book 4 · Strategy 24 of the series</p>
+    <div class="hero-top">
+      <div>
+        <h1>What the neighbors can't explain</h1>
+        <p class="lede">From <em>Machine Learning for Factor Investing</em> (Coqueret and Guida): a portfolio that doesn't forecast anything. It asks how much of each Nasdaq-100 stock the others already tell you, and gives more to the ones that go their own way.</p>
+      </div>
+    </div>
+    <div class="figures">
+      <div class="fig"><span class="k">Volatility</span><span class="v gold">16.7%</span><span class="s">1/N 19.5% · QQQ 20.6%</span></div>
+      <div class="fig"><span class="k">CAGR</span><span class="v">15.1%</span><span class="s">1/N 15.1% · QQQ 19.2%</span></div>
+      <div class="fig"><span class="k">Sharpe</span><span class="v">0.85</span><span class="s">1/N 0.75 · QQQ 0.89</span></div>
+      <div class="fig"><span class="k">Calmer than 1/N</span><span class="v">16 of 16</span><span class="s">years, 2010 to 2025</span></div>
+    </div>
+    <p class="fine">Sample February 2010 to 31 December 2025, Nasdaq-100 with each year's actual members and 60 months of history, one penalized regression per stock every month, no shorts, 10 bp per side. Same engine and costs for every line.</p>
+  </header>
+
+  <section class="stack">
+    <p class="eyebrow">How it plays</p>
+    <h2>Same return as equal weight, with fewer bumps</h2>
+    <div class="col stack">
+      <p>If three stocks move together, owning plenty of all three is owning one thing three times. A stock that goes its own way earns a bigger place. The minimum variance portfolio is built on that idea, but it needs about 4,000 relationships between 90 stocks, guessed from a few years of data, and most of them come out wrong.</p>
+      <p>Chapter 5 of the book takes a side road, from Stevens (1998) and Goto and Xu (2015). <strong>Every month, each stock's last 60 monthly returns are explained with all the others, through a regression that pays a price for every neighbor it uses. The weight goes to the stocks that follow their neighbors little and are calm on their own.</strong> The ones that exaggerate their neighbors stay at zero.</p>
+      <p>The result: 15.1% a year with 16.7% of volatility and a Sharpe of 0.85. Equal weight in the same stocks also made 15.1%, with 19.5% and 0.75. QQQ made 19.2%, with 20.6% and 0.89.</p>
+    </div>
+    <figure>
+      <img src="img/01_curvas.png" alt="Growth of one dollar for the strategy, equal weight and QQQ, 2010 to 2026" width="1200" height="675" loading="lazy">
+      <figcaption>Growth of 1, log scale, after costs. 2026 played no part in designing anything.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">Who explains whom</p>
+    <h2>A map of the Nasdaq-100</h2>
+    <figure>
+      <img src="img/vecinas.gif" alt="Animation: map of the Nasdaq-100 stocks by how they move together, with the neighbors that explain eight of them and the resulting portfolio" width="768" height="432" loading="lazy">
+      <figcaption>31 December 2025. Gold lines: neighbors that move the same way. Blue: the other way.</figcaption>
+    </figure>
+    <div class="col stack">
+      <p>Nvidia's 41 neighbors explain 75% of it, and it exaggerates them: when all of them move 1%, the regression expects about 1.5%. It gets nothing. PepsiCo has 19 neighbors that explain 37%, and what's left is quiet. It's the biggest position, 4.8%.</p>
+      <p>The portfolio holds about 73 stocks and never gave any of them more than 7%. ADP, Costco, Paychex and Microsoft were in it all 192 months. Nvidia, 33, never with more than 0.6%.</p>
+    </div>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">How many neighbors</p>
+    <h2>Fewer neighbors, better answers</h2>
+    <figure>
+      <img src="img/03_vecinas.png" alt="Line chart: share of each stock explained by its neighbors in the five years studied and in the following month, by number of neighbors" width="1200" height="675" loading="lazy">
+      <figcaption>The circled point is the setting the book uses, and ours.</figcaption>
+    </figure>
+    <div class="col stack">
+      <p>Use all the neighbors and they explain 78% of the five years studied, but only 27% of the month after. Use 27 and they explain less of the past, 58%, and slightly more of what comes next, 30%. Use two and there isn't enough to work with.</p>
+    </div>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">The record</p>
+    <h2>It met its three conditions</h2>
+    <div class="tablebox">
+      <table>
+        <thead>
+          <tr><th scope="col">Portfolio</th><th scope="col">Sharpe</th><th scope="col">CAGR</th><th scope="col">Vol</th><th scope="col">Max DD</th><th scope="col">Traded per month</th><th scope="col" class="grp">2026</th></tr>
+        </thead>
+        <tbody>
+          <tr class="us"><td>A few neighbors (the strategy)</td><td>0.85</td><td>15.1%</td><td>16.7%</td><td>−31.0%</td><td>9%</td><td class="grp">13.8%</td></tr>
+          <tr><td>No neighbors (inverse variance)</td><td>0.81</td><td>15.1%</td><td>17.7%</td><td>−31.1%</td><td>7%</td><td class="grp">13.7%</td></tr>
+          <tr><td>All the neighbors (ridge)</td><td>0.82</td><td>14.4%</td><td>16.4%</td><td>−30.4%</td><td>14%</td><td class="grp">14.4%</td></tr>
+          <tr><td>Classic minimum variance, the book's</td><td>0.78</td><td>14.0%</td><td>16.8%</td><td>−30.3%</td><td>13%</td><td class="grp">15.8%</td></tr>
+          <tr><td>Equal weight, reset when the members change</td><td>0.75</td><td>15.1%</td><td>19.5%</td><td>−30.8%</td><td>5%</td><td class="grp">13.2%</td></tr>
+          <tr><td>Equal weight, reset every month</td><td>0.76</td><td>15.4%</td><td>19.7%</td><td>−31.1%</td><td>7%</td><td class="grp">13.1%</td></tr>
+          <tr><td>QQQ buy and hold</td><td>0.89</td><td>19.2%</td><td>20.6%</td><td>−35.1%</td><td>0%</td><td class="grp">3.2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">2010–2025 sample unless marked. 2026 is the return from January to 14 December, the last day of data. Sharpe over the T-bill rate.</p>
+    <div class="col stack">
+      <p>Before the test, the rules said the idea would count only if it had less volatility than equal weight, less than the book's classic minimum variance, and a Sharpe no lower than equal weight's. It met the three. Resampling the history 2,000 times, it is calmer than equal weight every time, calmer than the classic 87% of the time, and has a better Sharpe than equal weight 92% of the time.</p>
+      <p>Of the 2.8 points of volatility it saves against equal weight, 1.8 come from giving more to calm stocks and 1.0 from the neighbors.</p>
+    </div>
+    <figure>
+      <img src="img/02_volatilidad.png" alt="Bar chart of yearly volatility and return for QQQ, equal weight, inverse variance, classic minimum variance and the strategy" width="1200" height="675" loading="lazy">
+      <figcaption>Same stocks, dates and costs, except QQQ.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">Where it helps and where it hurts</p>
+    <h2>Good in a slow fall, no use in a panic</h2>
+    <figure>
+      <img src="img/04_anios.png" alt="Volatility of each year for the strategy and equal weight, 2010 to 2025" width="1200" height="675" loading="lazy">
+      <figcaption>The number is the difference in points.</figcaption>
+    </figure>
+    <div class="col stack">
+      <p>In 2022 it lost 11.9%, against 22.4% for equal weight and 32.6% for QQQ. In March 2020 it fell 31%, the same as equal weight: when everybody sells everything, all stocks are neighbors. And it misses the parties. In 2020 it made 21.2%, against 37.5% and 48.4%, and in 2023, 20.4% against 35.5% and 54.9%. It earned more than equal weight in 8 of 16 years and more than QQQ in 4.</p>
+    </div>
+    <figure>
+      <img src="img/05_caidas.png" alt="Drawdown chart of the strategy, equal weight and QQQ" width="1200" height="675" loading="lazy">
+      <figcaption>Fall from the previous high.</figcaption>
+    </figure>
+  </section>
+
+  <section class="stack">
+    <p class="eyebrow">What the engine checked</p>
+    <h2>58 checks, frozen before the run</h2>
+    <div class="col stack">
+      <p>YGGDRASIL runs the same 58 checks on every strategy, and every variant we looked at counts against it: 32 attempts here, including twelve earlier strategies of ours on the same stocks or with the same idea.</p>
+    </div>
+    <div class="two">
+    <figure>
+      <img src="img/06_motor.png" alt="Bar chart of passed and failed checks per audit block" width="1200" height="675" loading="lazy">
+      <figcaption>Clean, stable and calmer than the index. It still earns less.</figcaption>
+    </figure>
+      <ul class="checks">
+        <li><span class="tag p">pass</span><span><strong>The data and the code are clean.</strong> No look-ahead: cutting off the future leaves every earlier decision unchanged.</span></li>
+        <li><span class="tag p">pass</span><span><strong>No setting breaks it.</strong> 15 variants, all between 0.81 and 0.86, all above equal weight.</span></li>
+        <li><span class="tag p">pass</span><span><strong>Every piece does something.</strong> Take out the neighbors, the sparsity or the whole model, and the Sharpe drops each time.</span></li>
+        <li><span class="tag p">pass</span><span><strong>It takes costs and delays.</strong> 0.82 with five times the costs, 0.84 trading a day late.</span></li>
+        <li><span class="tag f">fail</span><span><strong>It loses to QQQ.</strong> Four points a year less and a slightly lower Sharpe. Beta of 0.73, alpha of +0.6% a year, too small to tell from zero.</span></li>
+        <li><span class="tag f">fail</span><span><strong>There's no timing in it.</strong> Shuffle the dates of the same weights and they do as well or better 86% of the time.</span></li>
+        <li><span class="tag f">fail</span><span><strong>It moves with the market.</strong> A correlation of 0.91 with QQQ.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ledger" aria-label="Strengths and weaknesses">
+    <section>
+      <h3>What it does well</h3>
+      <ul>
+        <li>The return of equal weight with almost three points less volatility.</li>
+        <li>Calmer than equal weight in every year of the sample.</li>
+        <li>It trades 9% of the portfolio a month, the least of the four strategies from this book.</li>
+        <li>No single stock makes it: the lowest Sharpe is 0.83, without Costco.</li>
+      </ul>
+    </section>
+    <section class="bad">
+      <h3>Where it falls short</h3>
+      <ul>
+        <li>Four points a year less than QQQ.</li>
+        <li>No protection in a panic: −31% in March 2020.</li>
+        <li>From 2020 to 2025 its Sharpe is 0.53, against 0.56 for equal weight.</li>
+        <li>It stays out of the stocks that led the index. Nvidia was in it 33 months of 192.</li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="verdict">
+    <div class="verdict-head">
+      <div class="stack">
+        <p class="eyebrow">The verdict</p>
+        <h2>Middle ground.</h2>
+      </div>
+      <div class="stamp mid" aria-label="Verdict: middle ground, below the YGGDRASIL bar">Audited by YGGDRASIL<b>Middle ground</b>below the bar · strategy 24</div>
+    </div>
+    <p>Two answers again. <strong>Our own test says yes:</strong> it promised a calmer portfolio without giving up Sharpe, and it delivered one. <strong>The engine says no:</strong> it asks whether you'd be better off here than in the index, and QQQ earned more, with a slightly better Sharpe. Moving less than the market isn't the same as knowing something the market doesn't.</p>
+    <p>It's the best we've taken from this book. Over the same years, 2013 to 2025, its Sharpe is 0.86, against 0.75 for the forest, 0.72 for the boosted trees and 0.70 for the networks. A small part of that is the list: asking for five years of history leaves a slightly better group of stocks. To own these stocks, it's a better way than equal weight. To beat the index, it isn't enough.</p>
+  </section>
+
+  <footer class="cta">
+    <p class="eyebrow">Follow the series</p>
+    <h2>212 books to go</h2>
+    <p class="col">Every strategy we audit gets a file like this one, passed or not. The full report, with every test the engine ran, is in <a href="https://www.omaquant.com/research?cupon=OMAQUANT-10">OMA Research</a>. Star the repo to follow along, and share it for <strong>10% off any OMA Quant product</strong> with the code <span class="code">OMAQUANT-10</span>.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/HMphysics/Strategies-OMA-Quant">⭐ Star the repo</a>
+      <a class="btn" href="https://www.omaquant.com/pricing?cupon=OMAQUANT-10">OMA Quant · 10% off</a>
+      <a class="btn" href="https://hmaquant.substack.com/p/216-quant-books-episode-27-what">Episode 27 on Substack</a>
+      <a class="btn" href="https://x.com/_HMPhysics_">Follow @_HMPhysics_</a>
+    </div>
+    <p class="fine">Book: Guillaume Coqueret and Tony Guida, <em>Machine Learning for Factor Investing</em>, free to read at <a href="https://www.mlfactor.com/">mlfactor.com</a>. The strategy is the sparse hedging portfolio of chapter 5, which builds on Stevens (1998) and Goto and Xu (2015). Nasdaq-100 instead of a wide set of US stocks, a rolling window of 60 months instead of a growing one, no short positions, and our own implementation. Companies that stopped trading have prices adjusted for splits but not dividends. The book belongs to its authors. This is educational content, not financial advice. Backtests, however rigorous, do not guarantee future returns.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
